@@ -362,9 +362,63 @@
   .rstBtn{border:1.5px dashed #fca5a5;background:#fff1f2;color:#be123c;border-radius:12px;padding:10px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
   .rstBtn.back{border-color:#a5b4fc;background:#eef2ff;color:#4338ca}
   .rstBtn.sure{background:#e11d48;color:#fff;border-style:solid}
+  /* ===== premium layer ===== */
+  .shell{z-index:2;position:relative}html.fit .shell{position:absolute}#bgfx{z-index:0}
+  :root{--ink:#1b1838;--shadow-sm:0 1px 2px rgba(27,24,56,.06),0 2px 6px -2px rgba(27,24,56,.06);--shadow:0 1px 2px rgba(27,24,56,.05),0 10px 28px -12px rgba(60,50,140,.22);--ring:0 0 0 3px rgba(124,58,237,.28)}
+  body{color:var(--ink);font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+  ::selection{background:#ddd6fe;color:#1b1838}
+  ::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#d4d0ea;border-radius:10px;border:2px solid #f6f7fb}
+  :focus-visible{outline:none;box-shadow:var(--ring)!important}
+  input{caret-color:#7c3aed}
+  .ic{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em;display:inline-block}
+  .card h2 .ic{width:30px;height:30px;padding:6px;border-radius:10px;background:linear-gradient(160deg,#f3f0ff,#ede9fe);color:#6d28d9;vertical-align:middle}
+  .card h2{gap:10px;letter-spacing:0}
+  .f label{display:flex;align-items:center;gap:6px}.f label .ic{color:#7c3aed}
+  .card,.arena{box-shadow:var(--shadow)!important;border-color:#ebe9f5}
+  .card{background:linear-gradient(180deg,#fff,#fdfcff)}
+  .mode{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .logo{color:#fff}.logo .ic{width:24px;height:24px}
+  .brand h1{letter-spacing:.06em}
+  .tgtPill span{display:flex;align-items:center;gap:6px}.tgtPill span .ic{color:#d97706}
+  .lnk{border:0;background:#ecfeff;color:#0e7490;font-family:inherit;font-weight:800;font-size:13px;padding:5px 10px;border-radius:999px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+  .lnk:hover{background:#cffafe}
+  .heatBar .fl{animation:flick .5s ease-in-out infinite alternate;display:grid;place-items:center;transition:color .8s}.heatBar .fl .ic{width:22px;height:22px}
+  .snd{display:grid;place-items:center;color:#6d28d9}.snd .ic{width:18px;height:18px}
+  .exMinus{display:grid;place-items:center;color:#4b5563}.exMinus .ic{width:18px;height:18px}
+  .exAdd,.fire,.btn,.wspin,.wclose,.wlink,.rstBtn,.tools button,.x,.wheelBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+  .exam .dr{display:flex;align-items:center;justify-content:center;gap:6px}.exam .dr .ic{color:#0891b2}
+  .vac{display:inline-grid;place-items:center;color:#0d9488}.vac .ic{width:15px;height:15px}
+  .lbr .vac{padding:5px 7px}
+  button{transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background-color .2s,border-color .2s}
+  button:not(:disabled):hover{transform:translateY(-1px)}
+  button:not(:disabled):active{transform:translateY(0) scale(.98)}
+  .q:hover,.sel:hover,.co:hover,.tools button:hover,.chb:hover{box-shadow:var(--shadow-sm)}
+  .btn.green{background:linear-gradient(180deg,#22c55e,#16a34a);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 8px 18px -8px rgba(22,163,74,.6)}
+  .btn.navy{background:#f3f0ff;color:#5b21b6;border-color:#e4dcff}
+  .fire{box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 10px 24px -10px rgba(244,63,94,.75)}
+  /* typographic hype line: solid colour, no gradient text */
+  .shout{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;animation:none!important;font-weight:900;transition:color .6s;text-wrap:balance}
+  .shout.pop{animation:pop .6s!important}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:#fff7ed;border-color:#fed7aa}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:#f97316;box-shadow:0 0 0 3px rgba(249,115,22,.18)}
+  .pct{letter-spacing:-.02em}
+  /* heat strip instead of emoji flames */
+  .flames{display:block!important;height:calc(var(--heat,0)*10px + 2px)!important;opacity:calc(var(--heat,0)*.95)!important;border-radius:0 0 18px 18px;
+    background:linear-gradient(90deg,#fbbf24,#f97316,#ef4444,#db2777,#f97316,#fbbf24);background-size:200% 100%;animation:heatFlow 3s linear infinite;filter:blur(.3px);box-shadow:0 -6px 18px -4px rgba(249,115,22,calc(var(--heat,0)*.55))}
+  @keyframes heatFlow{to{background-position:-200% 0}}
+  body.hot #hype .card{padding-bottom:14px!important}
+  @media (max-width:999px){
+    .head{flex-wrap:wrap;gap:10px;justify-content:center}.topRow{flex-wrap:wrap;justify-content:center;width:100%}
+    .switch{width:100%}.heatBar{min-width:0;width:100%}.leftHead{display:none}
+    .grid3,.grid{grid-template-columns:minmax(0,1fr)!important}
+    .col,.card,.arena{min-width:0}
+    .quick{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol><symbol id="i-award" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-radio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M4.93 19.07a10 10 0 0 1 0-14.14"/><path d="M7.76 16.24a6 6 0 0 1 0-8.49"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol><symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-undo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol><symbol id="i-vol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol><symbol id="i-volx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m22 9-6 6M16 9l6 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol><symbol id="i-timer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4"/><path d="m12 14 3-3"/><circle cx="12" cy="14" r="8"/></symbol><symbol id="i-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></symbol><symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol><symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol><symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol><symbol id="i-eraser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></symbol><symbol id="i-palm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8c0-2.76-2.46-5-5.5-5S2 5.24 2 8h2l1-1 1 1h4"/><path d="M13 7.14A5.82 5.82 0 0 1 16.5 6c3.04 0 5.5 2.24 5.5 5h-3l-1-1-1 1h-3"/><path d="M5.89 9.71c-2.15 2.15-2.3 5.47-.35 7.43l4.24-4.25.7-.7.71-.71 2.12-2.12c-1.95-1.96-5.27-1.8-7.42.35"/><path d="M11 15.5c.5 2.5-.17 4.5-1 6.5h4c2-5.5-.5-12-1-14"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></symbol><symbol id="i-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol><symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol><symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-stetho" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol></defs></svg>
 <canvas id="bgfx"></canvas>
 <canvas id="fx"></canvas>
 <div class="combo" id="combo"></div>
@@ -372,8 +426,8 @@
   <h3>🎡 عجلة المكافأة</h3><div style="color:var(--muted);font-weight:700">حققتوا التارجت… لفّوا واربحوا 🎁</div>
   <div class="wwrap"><div class="ptr">🔻</div><canvas id="wheel" width="600" height="600"></canvas></div>
   <div class="wres" id="wres"></div>
-  <div class="wbtns"><button class="wspin" id="wspin" type="button">🎡 لفّ</button><button class="wclose" id="wclose" type="button">قفل</button></div>
-  <button class="wlink" id="wEditT" type="button">✏️ تعديل المكافآت</button>
+  <div class="wbtns"><button class="wspin" id="wspin" type="button"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> لفّ</button><button class="wclose" id="wclose" type="button">قفل</button></div>
+  <button class="wlink" id="wEditT" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg> تعديل المكافآت</button>
   <textarea class="wedit hide" id="wedit" placeholder="كل مكافأة في سطر"></textarea>
 </div></div>
 <div class="boom" id="boom"><b id="boomT"></b><span id="boomS"></span></div>
@@ -381,18 +435,18 @@
 <div class="shell">
 <div class="head">
   <div class="brand">
-    <div class="logo">⚡</div>
+    <div class="logo"><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg></div>
     <div><h1 dir="ltr">TBK <span>LIVE</span></h1><small>لوحة مبيعات تبوك بارك</small></div>
   </div>
 <div class="topRow">
 <div class="switch" id="sw">
   <div class="knob"></div>
-  <button class="mode" data-t="hype" type="button">🔥 الحماس</button>
-  <button class="mode" data-t="report" type="button">📊 تقفيلة نهاية اليوم</button>
+  <button class="mode" data-t="hype" type="button"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg> الحماس</button>
+  <button class="mode" data-t="report" type="button"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg> تقفيلة نهاية اليوم</button>
 </div>
-<div class="tgtPill"><span>🎯 تارجت اليوم</span><b id="tShow">–</b><a id="goRep">✏️ تعديل</a></div>
+<div class="tgtPill"><span><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> تارجت اليوم</span><b id="tShow">–</b><button class="lnk" id="goRep" type="button"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg> تعديل</button></div>
 </div>
-  <div class="heatBar"><span class="fl" id="hFl">🧊</span><span class="lbl">حرارة الفرع</span><div class="tube"><i id="hTube"></i></div><span class="deg" id="hDeg">بارد</span></div>
+  <div class="heatBar"><span class="fl" id="hFl"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg></span><span class="lbl">حرارة الفرع</span><div class="tube"><i id="hTube"></i></div><span class="deg" id="hDeg">بارد</span></div>
   <div class="leftHead" dir="ltr"><div class="credit">DESIGNED BY IHAB<br>15 NOV 2026</div><div class="clock">TODAY<b id="clk">--:--</b></div></div>
 </div>
 
@@ -401,19 +455,19 @@
 <div class="grid3 pane" id="hype">
   <div class="col c-lb">
     <div class="card">
-      <h2>🏅 لوحة الأبطال <small>(مين باع أكثر اليوم)</small></h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg> لوحة الأبطال <small>(مين باع أكثر اليوم)</small></h2>
       <div class="lb" id="lb"></div>
       <div class="race" id="race"></div>
       <div class="offLine" id="offLine"></div>
       <div class="vacHint">🌴 اضغط على النخلة بجانب الاسم: مرة = إجازة اليوم، مرتين = إجازة أسبوعية في نفس اليوم، ثالث مرة = إلغاء</div>
     </div>
     <div class="card acc" id="accB">
-      <div class="accHead"><h2>🎖️ ألقاب اليوم</h2><span class="accSum" id="bdgSum"></span><span class="arr">▾</span></div>
+      <div class="accHead"><h2><svg class="ic" aria-hidden="true"><use href="#i-award"/></svg> ألقاب اليوم</h2><span class="accSum" id="bdgSum"></span><span class="arr">▾</span></div>
       <div class="accBody"><div class="badges" id="badges"></div></div>
-      <button class="wheelBtn hide" id="wheelOpen" type="button">🎡 لفّوا عجلة المكافأة</button>
+      <button class="wheelBtn hide" id="wheelOpen" type="button"><svg class="ic" aria-hidden="true"><use href="#i-gift"/></svg> لفّوا عجلة المكافأة</button>
     </div>
     <div class="card wk acc" id="accW">
-      <div class="accHead"><h2>📅 بطل الأسبوع</h2><span class="accSum" id="wkHero">–</span><span class="arr">▾</span></div>
+      <div class="accHead"><h2><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> بطل الأسبوع</h2><span class="accSum" id="wkHero">–</span><span class="arr">▾</span></div>
       <div class="accBody"><div>
       <div style="font-size:12.5px;color:var(--muted);font-weight:700;margin-top:6px" id="wkRange"></div>
       <div class="chart" id="wkChart"></div>
@@ -425,31 +479,31 @@
 
     <div class="exRow">
     <div class="card exam">
-      <h2>👓 الفحوصات</h2>
-      <div class="dr">د/خواطر 🩺<button class="vac" id="exVac" type="button" title="إجازة">🌴</button></div>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> الفحوصات</h2>
+      <div class="dr"><svg class="ic" aria-hidden="true"><use href="#i-stetho"/></svg> د/خواطر<button class="vac" id="exVac" type="button" title="إجازة" aria-label="إجازة"><svg class="ic" aria-hidden="true"><use href="#i-palm"/></svg></button></div>
       <div class="exOff" id="exOff"></div>
       <div class="cnt" id="exCnt">0</div>
       <div class="sub2">فحص اليوم</div>
-      <div class="exBtns"><button class="exAdd" id="exAdd" type="button">➕ فحص جديد</button><button class="exMinus" id="exMinus" type="button" title="تراجع">↩️</button></div>
+      <div class="exBtns"><button class="exAdd" id="exAdd" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> فحص جديد</button><button class="exMinus" id="exMinus" type="button" title="تراجع" aria-label="تراجع"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button></div>
       <div class="exConv" id="exConv"></div>
     </div>
     <div class="card exam tele">
-      <h2>📡 فحوصات Tele</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg> فحوصات Tele</h2>
       <div class="cnt" id="teCnt">0</div>
       <div class="sub2">فحص عن بُعد اليوم</div>
-      <div class="exBtns"><button class="exAdd" id="teAdd" type="button">➕ فحص Tele</button><button class="exMinus" id="teMinus" type="button" title="تراجع">↩️</button></div>
+      <div class="exBtns"><button class="exAdd" id="teAdd" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> فحص Tele</button><button class="exMinus" id="teMinus" type="button" title="تراجع" aria-label="تراجع"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button></div>
     </div>
     </div>
   </div>
   <div class="col c-ar">
     <div class="arena" id="arena">
-      <button class="snd" id="snd" title="الصوت">🔊</button>
+      <button class="snd" id="snd" type="button" title="الصوت"></button>
       <div class="stage" id="stage">🚀 يلا نبدأ اليوم</div>
       <div class="gaugeBox">
         <svg viewBox="0 0 200 200">
           <defs><linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0" id="g1" stop-color="#38bdf8"/><stop offset="1" id="g2" stop-color="#8b5cf6"/></linearGradient><linearGradient id="gr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" id="h1" stop-color="#f59e0b"/><stop offset="1" id="h2" stop-color="#db2777"/></linearGradient></defs>
-          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(30,27,58,.08)" stroke-width="16"/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="rgba(30,27,58,.07)" stroke-width="16"/><g id="ticks"></g>
           <circle class="ring" id="ring" cx="100" cy="100" r="86" fill="none" stroke="url(#gr)" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
           <circle class="ring2" id="ring2" cx="100" cy="100" r="86" fill="none" stroke="url(#gr2)" stroke-width="16" stroke-linecap="round" stroke-dasharray="540.35" stroke-dashoffset="540.35"/>
         </svg>
@@ -494,7 +548,7 @@
 
   <div class="col c-ac">
     <div class="card dayT">
-      <div class="row3"><h2 style="margin:0">⏰ باقي على الإغلاق</h2><div class="closeOpts" id="closeOpts">
+      <div class="row3"><h2 style="margin:0"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> باقي على الإغلاق</h2><div class="closeOpts" id="closeOpts">
         <button class="co" data-c="23:15" type="button">11:15</button><button class="co" data-c="23:30" type="button">11:30</button><button class="co" data-c="24:00" type="button">12:00</button></div></div>
       <div class="cd" id="cd">--:--:--</div>
       <div class="tbar"><div class="tt" id="tt"></div><div class="ss" id="ss"></div></div>
@@ -502,11 +556,11 @@
       <div class="pace" id="pace"></div>
     </div>
     <div class="card">
-      <h2>💥 أوردر جديد <small>(اختر البائع واكتب القيمة)</small></h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-zap"/></svg> أوردر جديد <small>(اختر البائع واكتب القيمة)</small></h2>
       <div class="sellers" id="sellers"></div>
       <div class="addRow">
         <input id="amt" type="number" inputmode="decimal" placeholder="قيمة الأوردر">
-        <button class="fire" id="add" type="button">🔥 اكسر</button>
+        <button class="fire" id="add" type="button"><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg> اكسر</button>
       </div>
       <div class="quick">
         <button class="q" data-v="199">199</button><button class="q" data-v="349">349</button>
@@ -515,16 +569,16 @@
       </div>
     </div>
     <div class="card">
-      <h2>🧾 أوردرات اليوم</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> أوردرات اليوم</h2>
       <div class="chips" id="chips"></div>
       <div class="tools">
-        <button id="undo" type="button">↩️ تراجع عن آخر أوردر</button>
-        <button id="reset" type="button">🗑️ يوم جديد</button>
+        <button id="undo" type="button"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg> تراجع عن آخر أوردر</button>
+        <button id="reset" type="button"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg> يوم جديد</button>
       </div>
       <div class="hint">الأوردرات تنتقل تلقائياً لصفحة التقفيلة آخر اليوم</div>
     </div>
     <div class="card">
-      <h2>🎯 تحدي الساعة</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg> تحدي الساعة</h2>
       <div id="chPick">
         <div class="chbtns">
           <button class="chb" data-n="1" data-m="30">أوردر واحد<br>في 30 دقيقة</button>
@@ -537,7 +591,7 @@
         <div class="goal" id="chGoal"></div>
         <div class="tm" id="chTm">00:00</div>
         <div class="chDots" id="chDots"></div>
-        <button class="x" id="chX" type="button">✖ إلغاء التحدي</button>
+        <button class="x" id="chX" type="button"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg> إلغاء التحدي</button>
       </div>
     </div>
   </div>
@@ -547,29 +601,29 @@
 <div class="grid pane" id="report">
   <div class="col">
     <div class="card">
-      <h2>📅 بيانات اليوم</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg> بيانات اليوم</h2>
       <div class="row2">
         <div class="f"><label>التاريخ</label><input id="date" type="date"></div>
-        <div class="f"><label>🎯 التارجت</label><input id="target" type="number" inputmode="numeric"></div>
+        <div class="f"><label><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg> التارجت</label><input id="target" type="number" inputmode="numeric"></div>
       </div>
     </div>
     <div class="card">
-      <h2>🔢 أرقام اليوم <small>(الزوار من خانة Visitors في جهاز الترافيك)</small></h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-hash"/></svg> أرقام اليوم <small>(الزوار من خانة Visitors في جهاز الترافيك)</small></h2>
       <div class="row2" style="margin-bottom:12px">
-        <div class="f"><label>💰 المبيعات</label><input id="sales" type="number" inputmode="decimal"></div>
-        <div class="f"><label>📦 الأوردرات</label><input id="orders" type="number" inputmode="numeric"></div>
+        <div class="f"><label><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> المبيعات</label><input id="sales" type="number" inputmode="decimal"></div>
+        <div class="f"><label><svg class="ic" aria-hidden="true"><use href="#i-box"/></svg> الأوردرات</label><input id="orders" type="number" inputmode="numeric"></div>
       </div>
       <div class="row2">
-        <div class="f"><label>🚶 الزوار</label><input id="traffic" type="number" inputmode="numeric"></div>
-        <div class="f"><label>👓 الفحوصات</label><input id="et" type="number" inputmode="numeric"></div>
+        <div class="f"><label><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> الزوار</label><input id="traffic" type="number" inputmode="numeric"></div>
+        <div class="f"><label><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> الفحوصات</label><input id="et" type="number" inputmode="numeric"></div>
       </div>
       <div class="row2" style="margin-top:12px">
-        <div class="f"><label>📡 فحوصات Tele</label><input id="tele" type="number" inputmode="numeric"></div>
+        <div class="f"><label><svg class="ic" aria-hidden="true"><use href="#i-radio"/></svg> فحوصات Tele</label><input id="tele" type="number" inputmode="numeric"></div>
         <div class="f"></div>
       </div>
     </div>
     <div class="card">
-      <h2>📈 المؤشرات <small>(تُحسب تلقائياً)</small></h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg> المؤشرات <small>(تُحسب تلقائياً)</small></h2>
       <div class="kpis">
         <div class="k"><b id="atv">–</b><span>متوسط الفاتورة</span></div>
         <div class="k"><b id="cr">–</b><span>نسبة التحويل</span></div>
@@ -581,17 +635,17 @@
   </div>
   <div class="col sticky">
     <div class="card">
-      <h2>💬 الرسالة</h2>
+      <h2><svg class="ic" aria-hidden="true"><use href="#i-msg"/></svg> الرسالة</h2>
       <pre id="msg"></pre>
       <label class="chk"><input type="checkbox" id="extra"> إضافة نسبة التحويل والتحقيق للرسالة</label>
       <div class="actions">
-        <button class="btn navy" id="copy" type="button">📋 نسخ</button>
-        <button class="btn green" id="send" type="button">📲 أرسل واتساب</button>
+        <button class="btn navy" id="copy" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> نسخ</button>
+        <button class="btn green" id="send" type="button"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg> أرسل واتساب</button>
       </div>
       <div class="hint">🔒 يفتح الواتساب، تختار القروب وترسل</div>
       <div class="rstRow">
-        <button class="rstBtn" id="rst" type="button">🧹 تصفير الأرقام وإدخالها يدوي</button>
-        <button class="rstBtn back hide" id="rstBack" type="button">🔄 رجّع الأرقام من صفحة الحماس</button>
+        <button class="rstBtn" id="rst" type="button"><svg class="ic" aria-hidden="true"><use href="#i-eraser"/></svg> تصفير الأرقام وإدخالها يدوي</button>
+        <button class="rstBtn back hide" id="rstBack" type="button"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg> رجّع الأرقام من صفحة الحماس</button>
       </div>
       <div class="hint" id="manHint"></div>
     </div>
@@ -631,8 +685,8 @@ let soundOn=S.get("tbk_snd")!=="0",ac;
 function beep(fr,dur=.12,type="square",vol=.06){if(!soundOn)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();
   fr.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.value=vol;o.connect(g);g.connect(ac.destination);
   const t=ac.currentTime+i*dur;o.start(t);g.gain.exponentialRampToValueAtTime(.0001,t+dur*1.6);o.stop(t+dur*1.7);});}catch(e){}}
-$("snd").textContent=soundOn?"🔊":"🔇";
-$("snd").onclick=()=>{soundOn=!soundOn;S.set("tbk_snd",soundOn?"1":"0");$("snd").textContent=soundOn?"🔊":"🔇";};
+const sndIc=()=>{$("snd").innerHTML=soundOn?'<svg class="ic" aria-hidden="true"><use href="#i-vol"/></svg>':'<svg class="ic" aria-hidden="true"><use href="#i-volx"/></svg>';$("snd").setAttribute("aria-label",soundOn?"كتم الصوت":"تشغيل الصوت");};sndIc();
+$("snd").onclick=()=>{soundOn=!soundOn;S.set("tbk_snd",soundOn?"1":"0");sndIc();};
 
 /* particles */
 const cv=$("fx"),cx=cv.getContext("2d");let P=[];
@@ -643,7 +697,7 @@ function confetti(n=120,x=innerWidth/2,y=innerHeight*.35){for(let i=0;i<n;i++){c
 function firework(){const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.15+Math.random()*.35);
   for(let i=0;i<70;i++){const a=i/70*Math.PI*2,s=3+Math.random()*4;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.06,life:70,c:COLS[Math.floor(Math.random()*COLS.length)],r:2.5,rot:0});}
   beep([600+Math.random()*400],.05,"triangle",.04);}
-function emojiRain(em,n=24){for(let i=0;i<n;i++)P.push({x:Math.random()*innerWidth,y:-30-Math.random()*200,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.05,life:240,em,r:24+Math.random()*16,rot:0});}
+function emojiRain(em,n=24){const T=em==="🔥"&&typeof E!=="undefined"?E:P;for(let i=0;i<n;i++)T.push({x:Math.random()*innerWidth,y:-30-Math.random()*200,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,g:.05,life:240,em,r:24+Math.random()*16,rot:0});}
 let HEAT=0;const bg=$("bgfx"),bx=bg.getContext("2d");let E=[];
 function rsb(){bg.width=innerWidth;bg.height=innerHeight;}rsb();addEventListener("resize",rsb);
 function ember(){const P=E,big=Math.random()<HEAT*.05;
@@ -684,16 +738,20 @@ const LAPS=[["#f59e0b","#db2777"],["#8b5cf6","#06b6d4"],["#ef4444","#f97316"],["
 const BONUS=[200,300,400,500];
 function stageOf(p){return p>=500?8:p>=200?7:p>=125?6:p>=100?5:p>=90?4:p>=75?3:p>=50?2:p>0?1:0;}
 let lastStage=-1;
-function shout(st){const a=LINES[st],el=$("shout");el.textContent=a[Math.floor(Math.random()*a.length)];el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");}
+function shout(st){const a=LINES[st],el=$("shout");el.style.color=["#4f46e5","#047857","#a16207","#c2410c","#be123c","#a21caf","#c2410c","#7c3aed","#a21caf"][st]||"#c2410c";el.textContent=a[Math.floor(Math.random()*a.length)];el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");}
 function boom(t,s){$("boomT").textContent=t;$("boomS").textContent=s;const b=$("boom");b.classList.remove("on");void b.offsetWidth;b.classList.add("on");}
 
 const HEATN=[[0,"🧊","بارد"],[.15,"🌤️","دافي"],[.35,"🔥","يسخن"],[.6,"🔥🔥","نار"],[.85,"🌋","بركان"],[1,"☄️","مولّع!!"]];
 function setHeat(p){const h=Math.min(1,Math.max(0,p/100));HEAT=p>=100?1:h;document.body.style.setProperty("--heat",HEAT.toFixed(2));
   document.body.classList.toggle("hot",HEAT>=.25);
-  let lv=HEATN[0];for(const x of HEATN)if(HEAT>=x[0])lv=x;$("hFl").textContent=lv[1].slice(0,2);$("hDeg").textContent=lv[2]+(p>=100?` ${Math.round(p)}%`:"");
+  let lv=HEATN[0];for(const x of HEATN)if(HEAT>=x[0])lv=x;$("hFl").style.color=["#38bdf8","#22c55e","#f59e0b","#f97316","#ef4444","#db2777"][HEATN.indexOf(lv)];$("hDeg").textContent=lv[2]+(p>=100?` ${Math.round(p)}%`:"");
   $("hTube").style.width=Math.min(100,p)+"%";
-  const nF=Math.round(HEAT*10);document.querySelectorAll(".flames").forEach(f=>{if(+f.dataset.n!==nF){f.dataset.n=nF;f.innerHTML="<span>🔥</span>".repeat(Math.max(nF,0));}});}
+  const nF=Math.round(HEAT*10);document.querySelectorAll(".flames").forEach(f=>{if(+f.dataset.n!==nF){f.dataset.n=nF;f.innerHTML="";}});}
 document.querySelectorAll("#hype .card,#hype .arena").forEach(c=>{const f=document.createElement("div");f.className="flames";c.appendChild(f);});
+(function(){const g=$("ticks");let h="";for(let i=0;i<60;i++){const a=i/60*2*Math.PI,r1=i%5?101:99,r2=104,c=Math.cos(a),sn=Math.sin(a);
+  h+=`<line x1="${100+r1*c}" y1="${100+r1*sn}" x2="${100+r2*c}" y2="${100+r2*sn}" stroke="rgba(30,27,58,${i%5?.12:.25})" stroke-width="${i%5?1:1.6}" stroke-linecap="round"/>`;}g.innerHTML=h;})();
+const TW={};function tween(id,to,fmt){const el=$(id),from=TW[id]??to;TW[id]=to;if(from===to){el.textContent=fmt(to);return;}
+  const t0=performance.now(),d=700;(function f(t){const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,4);el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(f);})(t0);}
 function bump(id){const e=$(id);e.classList.remove("bump");void e.offsetWidth;e.classList.add("bump");}
 function renderHype(fromAdd){
   const T=target(),tot=total(),p=pctNow(),st=stageOf(p),[em,label,c1,c2,bg]=STAGES[st];
@@ -709,9 +767,9 @@ function renderHype(fromAdd){
   document.querySelector(".gaugeBox").style.setProperty("--glow",c1);
   $("arena").style.setProperty("--abg",bg);
   $("em").textContent=em;$("stage").textContent=label;
-  $("hp").textContent=Math.round(p)+"%";$("hsales").textContent=`${Math.round(tot)} / ${T||"?"}`;
+  tween("hp",p,v=>Math.round(v)+"%");$("hsales").textContent=`${Math.round(tot)} / ${T||"?"}`;
   $("tShow").textContent=T||"–";
-  $("vTot").textContent=Math.round(tot).toLocaleString("en-US");$("vTgt").textContent=T?T.toLocaleString("en-US"):"–";
+  tween("vTot",tot,v=>Math.round(v).toLocaleString("en-US"));$("vTgt").textContent=T?T.toLocaleString("en-US"):"–";
   {const d=Math.round(tot-T),el=$("vDiff");if(!T){el.textContent="";}else if(d>=0){el.className="diff up";el.textContent=`🔥 فوق التارجت بـ ${d.toLocaleString("en-US")} ريال`;}else{el.className="diff down";el.textContent=`⏳ ناقص ${(-d).toLocaleString("en-US")} ريال على التارجت`;}}
   const rem=Math.max(T-tot,0),n=day.list.length,atv=n?tot/n:0;
   $("hord").textContent=n;
@@ -724,7 +782,7 @@ function renderHype(fromAdd){
     $("hneed").textContent=T?(rem?(atv?Math.ceil(rem/atv):"?"):"0"):"–";}
   document.querySelectorAll(".ms").forEach(m=>m.classList.toggle("done",p>=+m.dataset.p));
   document.querySelectorAll(".ms.bm").forEach(m=>m.classList.toggle("lock",p<+m.dataset.p-100));
-  $("chips").innerHTML=n?day.list.map(o=>`<span class="chip">🔥 ${o.v}${o.who?`<small>${o.who}</small>`:""}</span>`).join(""):'<span class="empty">ما فيه أوردرات للحين… أول واحد جاي 💪</span>';
+  $("chips").innerHTML=n?day.list.map(o=>`<span class="chip"><i class="dot"></i>${o.v}${o.who?`<small>${o.who}</small>`:""}</span>`).join(""):'<span class="empty">ما فيه أوردرات للحين… أول واحد جاي 💪</span>';
   if(typeof renderDay==="function")try{renderDay()}catch(e){}
   renderExtras.fromAdd=!!fromAdd;renderExtras();renderExtras.fromAdd=false;
   if(st!==lastStage){shout(st);lastStage=st;}
@@ -758,8 +816,8 @@ $("amt").addEventListener("keydown",e=>{if(e.key==="Enter")addOrder($("amt").val
 document.querySelectorAll(".q").forEach(b=>b.onclick=()=>addOrder(b.dataset.v));
 $("undo").onclick=()=>{if(!day.list.length)return;day.list.pop();day.combo=1;const p=pctNow();day.hit=day.hit.filter(m=>p>=m);saveDay();renderHype();syncToReport();toast("↩️ انحذف آخر أوردر");};
 $("reset").onclick=()=>{const b=$("reset");if(!day.list.length)return;
-  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="⚠️ اضغط مرة ثانية للتأكيد";setTimeout(()=>{b.dataset.c="";b.textContent="🗑️ يوم جديد";},2500);return;}
-  day={date:bizDate(),list:[],hit:[]};saveDay();b.dataset.c="";b.textContent="🗑️ يوم جديد";renderHype();syncToReport();toast("بدأنا يوم جديد 🚀");};
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.dataset.h=b.dataset.h||b.innerHTML;b.textContent="⚠️ اضغط مرة ثانية للتأكيد";setTimeout(()=>{b.dataset.c="";b.innerHTML=b.dataset.h;},2500);return;}
+  day={date:bizDate(),list:[],hit:[]};saveDay();b.dataset.c="";if(b.dataset.h)b.innerHTML=b.dataset.h;renderHype();syncToReport();toast("بدأنا يوم جديد 🚀");};
 setInterval(()=>{if(!$("hype").classList.contains("hide"))shout(stageOf(pctNow()));},12000);
 
 /* ===== extras: sellers, leaderboard, records, challenge ===== */
@@ -944,8 +1002,8 @@ new ResizeObserver(()=>requestAnimationFrame(fit)).observe(document.querySelecto
 /* ===== manual reset in report ===== */
 function manUI(){$("rstBack").classList.toggle("hide",!day.manual);$("manHint").textContent=day.manual?"✍️ وضع الإدخال اليدوي شغّال: الأرقام ما تتعبى تلقائياً من صفحة الحماس":"";}
 $("rst").onclick=()=>{const b=$("rst");
-  if(b.dataset.c!=="1"){b.dataset.c="1";b.classList.add("sure");b.textContent="⚠️ اضغط مرة ثانية للتأكيد";setTimeout(()=>{b.dataset.c="";b.classList.remove("sure");b.textContent="🧹 تصفير الأرقام وإدخالها يدوي";},2500);return;}
-  b.dataset.c="";b.classList.remove("sure");b.textContent="🧹 تصفير الأرقام وإدخالها يدوي";
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.classList.add("sure");b.dataset.h=b.dataset.h||b.innerHTML;b.textContent="⚠️ اضغط مرة ثانية للتأكيد";setTimeout(()=>{b.dataset.c="";b.classList.remove("sure");b.innerHTML=b.dataset.h;},2500);return;}
+  b.dataset.c="";b.classList.remove("sure");if(b.dataset.h)b.innerHTML=b.dataset.h;
   day.manual=1;saveDay();["sales","orders","traffic","et","tele"].forEach(id=>$(id).value="");build();manUI();$("sales").focus();toast("🧹 تم التصفير… اكتب الأرقام يدوي");};
 $("rstBack").onclick=()=>{day.manual=0;saveDay();syncToReport();toast("🔄 رجعت الأرقام من صفحة الحماس");};
 /* init */

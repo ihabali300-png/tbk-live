@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التقفيلة - تبوك بارك</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f5;--card:#fff;--line:#dde7e1;--ink:#14302a;--mut:#647a73;--teal:#0f766e;--soft:#e7f4f1}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif}
+main{max-width:1100px;margin:auto;padding:18px}
+h1{margin:0 0 14px;font-size:24px}h1 small{font-size:14px;color:var(--mut);margin-inline-start:8px}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+.open{width:100%;border:0;border-radius:11px;background:var(--soft);color:var(--teal);font:900 18px 'Cairo';padding:14px;cursor:pointer}
+.edit{border:0;background:none;color:var(--mut);font:500 12px 'Cairo';cursor:pointer;margin-top:4px}
+.grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+h2{margin:0 0 10px;font-size:17px}
+.f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{font-size:13px;font-weight:700;color:var(--mut)}
+input[type=number],input[type=date]{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:700 18px 'Cairo';color:var(--ink);background:#fbfdfc}
+input:focus,button:focus-visible{outline:2px solid var(--teal)}
+.k{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center}
+.k div{background:var(--soft);border-radius:10px;padding:8px}.k b{display:block;font-size:20px}.k span{font-size:12px;color:var(--mut)}
+pre{direction:ltr;text-align:left;background:#fbfdfc;border:1px dashed var(--line);border-radius:10px;padding:12px;margin:0 0 10px;font:700 16px/1.8 'Cairo',monospace;white-space:pre-wrap}
+.act{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}
+.act button,.clr{border:1px solid var(--line);border-radius:11px;padding:12px;font:900 16px 'Cairo';cursor:pointer;background:#fff;color:var(--ink)}
+.act #send{background:#15803d;border-color:#15803d;color:#fff}
+.clr{width:100%;margin-top:8px;font-size:13px;color:#b91c1c}
+@media(max-width:760px){.grid,.sheets{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>التقفيلة<small>تبوك بارك</small></h1>
+<section class="sheets">
+  <div class="sheet"><button class="open" data-k="money">💵 شيت التحصيل اليومي</button><button class="edit" data-k="money">تغيير الرابط</button></div>
+  <div class="sheet"><button class="open" data-k="kpi">📊 شيت المبيعات والأهداف</button><button class="edit" data-k="kpi">تغيير الرابط</button></div>
+</section>
+<section class="grid">
+  <div class="card">
+    <h2>أرقام اليوم</h2>
+    <div class="f">
+      <label>التاريخ<input id="date" type="date"></label>
+      <label>التارجت<input id="target" type="number" min="0"></label>
+      <label>المبيعات<input id="sales" type="number" min="0"></label>
+      <label>الأوردرات<input id="orders" type="number" min="0"></label>
+      <label>الزوار<input id="traffic" type="number" min="0"></label>
+      <label>الفحوصات<input id="et" type="number" min="0"></label>
+      <label>فحوصات Tele<input id="tele" type="number" min="0"></label>
+    </div>
+    <div class="k">
+      <div><b id="atv">–</b><span>متوسط الفاتورة</span></div>
+      <div><b id="cr">–</b><span>نسبة التحويل</span></div>
+      <div><b id="ach">–</b><span>تحقيق التارجت</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>رسالة الواتساب</h2>
+    <pre id="msg"></pre>
+    <label><input type="checkbox" id="extra"> إضافة نسبة التحويل والتحقيق للرسالة</label>
+    <div class="act"><button id="send">أرسل واتساب</button><button id="copy">نسخ</button></div>
+    <button class="clr" id="clr">تصفير أرقام اليوم</button>
+  </div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const NUM=["sales","orders","traffic","et","tele"];
+function today(){const d=new Date();if(d.getHours()<6)d.setDate(d.getDate()-1);
+  return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");}
+function n(id){const v=parseFloat($(id).value);return isNaN(v)?null:v;}
+function build(){
+  const T=n("target"),Sa=n("sales"),O=n("orders"),V=n("traffic"),E=n("et"),Te=n("tele");
+  const atv=(Sa!=null&&O)?Math.round(Sa/O):null,cr=(O!=null&&V)?O/V*100:null,ach=(Sa!=null&&T)?Sa/T*100:null;
+  $("atv").textContent=atv??"–";$("cr").textContent=cr!=null?cr.toFixed(1)+"%":"–";$("ach").textContent=ach!=null?Math.round(ach)+"%":"–";
+  const d=$("date").value.split("-").reverse().join("-");
+  const L=["TBK",d,`Target:${T??""}`,`Sales: ${Sa??""}`,`Orders:${O??""}`,`Traffic:${V??""}`,`ATV: ${atv??""}`,`E.t :${(E==null&&Te==null)?"":(E||0)+(Te||0)}`];
+  if($("extra").checked){L.push(`CR: ${cr!=null?cr.toFixed(1)+"%":""}`,`Ach: ${ach!=null?Math.round(ach)+"%":""}`);}
+  return $("msg").textContent=L.join("\n");
+}
+function save(){const o={day:today(),date:$("date").value};NUM.forEach(i=>o[i]=$(i).value);S.set("tqf_day",JSON.stringify(o));
+  S.set("tqf_target",$("target").value);S.set("tqf_extra",$("extra").checked?"1":"");}
+function load(){let o={};try{o=JSON.parse(S.get("tqf_day")||"{}")}catch(e){}
+  const same=o.day===today();$("date").value=same?o.date:today();NUM.forEach(i=>$(i).value=same?o[i]||"":"");
+  $("target").value=S.get("tqf_target")||"";$("extra").checked=S.get("tqf_extra")==="1";build();}
+document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{save();build();}));
+function askLink(k){const v=prompt("الصق رابط الشيت من شريط العنوان:",S.get("tqf_link_"+k)||"");
+  if(v===null)return "";const u=v.trim();
+  if(!u.startsWith("https://docs.google.com/spreadsheets/")){alert("ده مش رابط جوجل شيتس");return "";}
+  S.set("tqf_link_"+k,u);return u;}
+document.querySelectorAll(".open").forEach(b=>b.onclick=()=>{const u=S.get("tqf_link_"+b.dataset.k)||askLink(b.dataset.k);if(u)window.open(u,"_blank","noopener");});
+document.querySelectorAll(".edit").forEach(b=>b.onclick=()=>askLink(b.dataset.k));
+$("send").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(build()),"_blank","noopener");
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(build());$("copy").textContent="تم النسخ ✅";}catch(e){$("copy").textContent="تعذر النسخ";}setTimeout(()=>$("copy").textContent="نسخ",1500);};
+$("clr").onclick=()=>{if(confirm("تصفير أرقام اليوم؟")){NUM.forEach(i=>$(i).value="");save();build();}};
+load();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
+</script>
+</body>
+</html>

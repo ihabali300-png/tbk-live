@@ -11,9 +11,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif}
 main{max-width:1100px;margin:auto;padding:18px}
 h1{margin:0 0 14px;font-size:24px}h1 small{font-size:14px;color:var(--mut);margin-inline-start:8px}
-.sheets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
 .open{width:100%;border:0;border-radius:11px;background:var(--soft);color:var(--teal);font:900 18px 'Cairo';padding:14px;cursor:pointer}
+.fname{direction:ltr;text-align:center;font-size:13px;font-weight:700;color:var(--mut);margin-top:6px}
 .edit{border:0;background:none;color:var(--mut);font:500 12px 'Cairo';cursor:pointer;margin-top:4px}
 .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
@@ -36,8 +37,9 @@ pre{direction:ltr;text-align:left;background:#fbfdfc;border:1px dashed var(--lin
 <main>
 <h1>التقفيلة<small>تبوك بارك</small></h1>
 <section class="sheets">
-  <div class="sheet"><button class="open" data-k="money">💵 شيت التحصيل اليومي</button><button class="edit" data-k="money">تغيير الرابط</button></div>
-  <div class="sheet"><button class="open" data-k="kpi">📊 شيت المبيعات والأهداف</button><button class="edit" data-k="kpi">تغيير الرابط</button></div>
+  <div class="sheet"><button class="open" data-k="money">💵 شيت التحصيل اليومي</button><div class="fname">TBK DAILY SALES 27</div><button class="edit" data-k="money">تغيير الرابط</button></div>
+  <div class="sheet"><button class="open" data-k="kpi">📊 شيت المبيعات والأهداف</button><div class="fname">TBK dailysales</div><button class="edit" data-k="kpi">تغيير الرابط</button></div>
+  <div class="sheet"><button class="open" data-k="cash">💰 Cash Control</button><div class="fname">Cash Control</div><button class="edit" data-k="cash">تغيير الرابط</button></div>
 </section>
 <section class="grid">
   <div class="card">

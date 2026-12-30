@@ -18,12 +18,14 @@
 [hidden]{display:none!important}
 :root{--ink:#17342d;--mut:#54695f;--green:#1f5146;--deep:#173f37;--gold:#a5854f;--line:#d5dfd9;--field:#f3f6f4;--tile:#fdfefd;--r:16px;--sh:0 1px 1px #17342d0d,0 6px 16px -8px #17342d2e;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}
-html{background:#e6ece9;scrollbar-color:#b4c4bc transparent}
-body{margin:0;min-height:100vh;color:var(--ink);font:500 15px/1.5 Plex,'Segoe UI',Tahoma,sans-serif;background:radial-gradient(90% 80% at 22% 0,#f9fbfa,#edf2ef 55%,#e3eae6) fixed;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+html{background:#cddbd1;scrollbar-color:#b4c4bc transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 15px/1.5 Plex,'Segoe UI',Tahoma,sans-serif;background:radial-gradient(85% 90% at 45% 8%,#e6eee7,#d8e4da 52%,#c6d6cb) fixed;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 ::selection{background:#cfe0d8}
 button,input{font:inherit;color:inherit;caret-color:var(--gold)}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-main{max-width:1250px;margin:auto;padding:10px 18px 14px}
+.deco{position:fixed;z-index:0;pointer-events:none;user-select:none;display:none}.season .deco{display:block}
+.deco.top{top:0;right:0;width:calc(var(--mg)*.97)}.deco.bot{left:0;bottom:4px;width:calc(var(--mg)*.96)}
+main{position:relative;z-index:1;max-width:1250px;margin:auto;padding:10px 18px 14px}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:66px}
 header p{margin:0;font-weight:700;font-size:20px}header p small{font-weight:500;font-size:14px;color:var(--mut);margin-inline-start:10px}
 h1,h2,h3{margin:0}h1 img{display:block;height:72px;width:auto}
@@ -84,6 +86,7 @@ dialog h3{font-size:20px;margin-bottom:6px}dialog p{margin:0 0 14px;color:var(--
 </head>
 <body>
 <button id="pen" type="button" aria-pressed="false" title="وضع التعديل" aria-label="وضع التعديل"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.8 3.6l3.6 3.6L7 16.6l-4.2.6.6-4.2zM10.8 5.6l3.6 3.6"/></svg><span>تم</span></button>
+<img class="deco top" src="t1/garland.webp" alt=""><img class="deco bot" src="t1/gifts.webp" alt="">
 <main>
 <header><p>التقفيلة 2027<small>تبوك بارك</small></p><h1><img src="t1/title.webp" width="996" height="172" alt="Daily Dashboard"></h1><span></span></header>
 <section class="sheets">
@@ -192,8 +195,11 @@ logos();
 marks();
 load();
 /* القالب كله يكبر كوحدة واحدة لحد آخر الشاشة */
-function fit(){const m=document.querySelector("main");m.style.zoom=1;if(innerWidth<=900){fit.z=1;return;}if(document.body.classList.contains("editing")){m.style.zoom=fit.z||1;return;}
-  fit.z=Math.min(1.9,Math.max(.9,Math.min((innerHeight-2)/m.offsetHeight,(innerWidth-140)/1250)));m.style.zoom=fit.z;}
+function fit(){const m=document.querySelector("main");m.style.zoom=1;if(innerWidth<=900){fit.z=1;document.body.classList.remove("season");return;}if(document.body.classList.contains("editing")){m.style.zoom=fit.z||1;return;}
+  fit.z=Math.min(1.9,Math.max(.9,Math.min((innerHeight-2)/m.offsetHeight,(innerWidth-140)/1250)));m.style.zoom=fit.z;
+  /* زينة الموسم: من أول ديسمبر لحد 10 يناير، وفي المساحة الفاضية بس */
+  const mg=(innerWidth-1214*fit.z)/2,d=new Date(),on=d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=10);
+  document.body.style.setProperty("--mg",mg+"px");document.body.classList.toggle("season",on&&mg>150);}
 fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);$("extra").addEventListener("change",fit);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
 </script>

@@ -24,7 +24,18 @@ body{margin:0;min-height:100vh;color:var(--ink);font:500 15px/1.5 Plex,'Segoe UI
 button,input{font:inherit;color:inherit;caret-color:var(--gold)}button{cursor:pointer}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .deco{position:fixed;z-index:0;pointer-events:none;user-select:none;display:none}.season .deco{display:block}
-.deco.top{top:0;right:0;width:calc(var(--mg)*.97)}.deco.bot{left:0;bottom:4px;width:calc(var(--mg)*.96)}
+.deco.top{top:0;right:0;width:calc(var(--mg)*.97)}.deco.bank{left:0;bottom:0;width:100%;height:4.6vh}
+.deco.tree{left:calc(var(--mg)*.01);bottom:.4vh;width:calc(var(--mg)*1.01);aspect-ratio:760/1290}.tree img{position:absolute;inset:0;width:100%;height:100%}
+@keyframes tw{0%,100%{opacity:1}45%,60%{opacity:.12}}
+.l0,.w0{animation:tw 3.4s ease-in-out infinite}.l1,.w1{animation:tw 3.4s ease-in-out -1.7s infinite}
+.deco.wire{top:0;left:0;width:100%;height:120px;overflow:visible}
+#snow{inset:0;overflow:hidden}#snow i{position:absolute;top:-30px;will-change:transform;animation:fall linear infinite}#snow i::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff 45%,#ffffffb0 70%,#fff0);animation:sway 5s ease-in-out infinite alternate}
+#snow svg{display:block;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;animation:spin 16s linear infinite}#snow i:has(svg)::before{display:none}
+@keyframes fall{to{transform:translateY(calc(100vh + 60px))}}@keyframes sway{from{transform:translateX(-14px)}to{transform:translateX(18px)}}@keyframes spin{to{transform:translateX(16px) rotate(360deg)}}
+.sheet{position:relative}.season .sheet::before{content:"";position:absolute;z-index:1;left:-1px;right:-1px;top:-14px;height:34px;background:url(t1/cap1.webp) 0 0/100% 100% no-repeat;pointer-events:none}
+.season .r:nth-of-type(even) .sheet::before,.season .left .sheet:nth-child(2)::before{transform:scaleX(-1)}.season .orders::before{background-image:url(t1/cap2.webp)}.season .app::before{background-image:url(t1/cap3.webp)}.season .app:last-child::before{transform:scaleX(-1)}
+.swag{display:none;position:absolute;left:0;top:0;width:100%;height:56px;pointer-events:none;overflow:visible}.season .swag{display:block}
+#decoT{position:fixed;left:16px;top:68px;z-index:5;display:none;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--tile);font-weight:700;font-size:14px;padding:0 12px}.editing #decoT{display:block}
 main{position:relative;z-index:1;max-width:1250px;margin:auto;padding:10px 18px 14px}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:66px}
 header p{margin:0;font-weight:700;font-size:20px}header p small{font-weight:500;font-size:14px;color:var(--mut);margin-inline-start:10px}
@@ -81,12 +92,13 @@ dialog h3{font-size:20px;margin-bottom:6px}dialog p{margin:0 0 14px;color:var(--
 #dV{display:block;width:100%;height:48px;direction:ltr;border:1px solid #c5d2cb;border-radius:12px;padding:0 14px;background:var(--field)}#dV:focus{outline:2px solid var(--green)}
 #dE{min-height:24px;margin:6px 0 8px;color:#96352c;font-weight:600;font-size:14px}.db{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.sheets,.left{display:flex;flex-direction:column;gap:10px}header{display:flex;flex-direction:column;gap:4px}header p{order:2}h1 img{height:auto;width:min(300px,68vw)}.mid{display:block}.closing{align-self:center}.k b{font-size:21px}.f{gap:10px}}
-@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important}.sheet:hover,.open:hover .ic{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}#snow{display:none!important}.sheet:hover,.open:hover .ic{transform:none}}
 </style>
 </head>
 <body>
 <button id="pen" type="button" aria-pressed="false" title="وضع التعديل" aria-label="وضع التعديل"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.8 3.6l3.6 3.6L7 16.6l-4.2.6.6-4.2zM10.8 5.6l3.6 3.6"/></svg><span>تم</span></button>
-<img class="deco top" src="t1/garland.webp" alt=""><img class="deco bot" src="t1/gifts.webp" alt="">
+<img class="deco top" src="t1/garland.webp" alt=""><svg class="deco bank" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfeae6"/></linearGradient></defs><path d="M0 18C90 2 190 10 300 26S520 40 640 34 860 18 960 24 1110 12 1200 20V60H0z" fill="url(#bk)"/></svg><div class="deco tree"><img src="t1/tree.webp" alt=""><img class="l0" src="t1/light0.webp" alt=""><img class="l1" src="t1/light1.webp" alt=""></div><svg class="deco wire" id="wire" aria-hidden="true"></svg><div class="deco" id="snow" aria-hidden="true"></div>
+<button id="decoT" type="button"></button>
 <main>
 <header><p>التقفيلة 2027<small>تبوك بارك</small></p><h1><img src="t1/title.webp" width="996" height="172" alt="Daily Dashboard"></h1><span></span></header>
 <section class="sheets">
@@ -95,7 +107,7 @@ dialog h3{font-size:20px;margin-bottom:6px}dialog p{margin:0 0 14px;color:var(--
   <div class="r" style="grid-row:3"><div class="sheet"><button class="open" data-k="kpi" data-name="شيت المبيعات والأهداف"><img class="ic" src="t1/kpi.webp" alt="" width="52" height="52"><span class="tx"><b>شيت المبيعات والأهداف</b><small>TBK dailysales</small></span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 6H6M6 6v7M6 6l8 8"/></svg></button><div class="lnks"><button class="edit" data-k="kpi">تغيير الرابط</button></div></div></div>
   <div class="r" style="grid-row:4"><div class="sheet"><button class="open" data-k="cash" data-name="Cash Control"><img class="ic" src="t1/cash.webp" alt="" width="52" height="52"><span class="tx"><b>Cash Control</b></span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 6H6M6 6v7M6 6l8 8"/></svg></button><div class="lnks"><button class="edit" data-k="cash">تغيير الرابط</button></div></div></div>
   <div class="r" style="grid-row:5"><div class="sheet"><button class="open" data-k="tele" data-name="فحوصات Tele"><img class="ic" src="t1/tele.webp" alt="" width="52" height="52"><span class="tx"><b>فحوصات Tele</b><small>Tele Eye Tests</small></span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 6H6M6 6v7M6 6l8 8"/></svg></button><div class="lnks"><button class="edit" data-k="tele">تغيير الرابط</button></div></div></div>
-  <div class="mid"><div class="sheet orders"><button class="open" data-k="orders" data-name="الأوردرات"><span class="lg"><img data-logo="orders" alt="" hidden><img data-logo="orders2" alt="" hidden></span><span class="gl" data-emoji="orders"></span><span class="tx"><b>الأوردرات</b><small>TOC Orders 2027</small></span></button><div class="lnks"><button class="edit" data-k="orders">تغيير الرابط</button><button class="edit pic" data-pic="orders">إضافة لوجو</button><button class="edit pic" data-pic="orders2">إضافة لوجو</button><button class="edit del" data-del="orders,orders2">حذف اللوجو</button></div></div></div>
+  <div class="mid"><div class="sheet orders"><svg class="swag" id="swag" viewBox="0 0 396 56" preserveAspectRatio="none" aria-hidden="true"></svg><button class="open" data-k="orders" data-name="الأوردرات"><span class="lg"><img data-logo="orders" alt="" hidden><img data-logo="orders2" alt="" hidden></span><span class="gl" data-emoji="orders"></span><span class="tx"><b>الأوردرات</b><small>TOC Orders 2027</small></span></button><div class="lnks"><button class="edit" data-k="orders">تغيير الرابط</button><button class="edit pic" data-pic="orders">إضافة لوجو</button><button class="edit pic" data-pic="orders2">إضافة لوجو</button><button class="edit del" data-del="orders,orders2">حذف اللوجو</button></div></div></div>
   <div class="duo"><div class="sheet app"><button class="open" data-k="slack" data-name="Web Slack"><img class="logo" data-logo="slack" alt="" hidden><img class="ic" src="t1/slack.webp" alt="" width="52" height="52"><span class="tx"><b>Web Slack</b></span></button><div class="lnks"><button class="edit" data-k="slack">تغيير الرابط</button><button class="edit pic" data-pic="slack">إضافة لوجو</button><button class="edit del" data-del="slack">حذف</button></div></div><div class="sheet app"><button class="open" data-k="wa" data-name="Web WhatsApp"><img class="logo" data-logo="wa" alt="" hidden><img class="ic" src="t1/wa.webp" alt="" width="52" height="52"><span class="tx"><b>Web WhatsApp</b></span></button><div class="lnks"><button class="edit" data-k="wa">تغيير الرابط</button><button class="edit pic" data-pic="wa">إضافة لوجو</button><button class="edit del" data-del="wa">حذف</button></div></div></div>
   <div class="left">
     <div class="sheet"><button class="open" data-k="task" data-name="Store Task"><img class="ic" src="t1/task.webp" alt="" width="52" height="52"><span class="tx"><b>Store Task</b></span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 6H6M6 6v7M6 6l8 8"/></svg></button><div class="lnks"><button class="edit" data-k="task">تغيير الرابط</button></div></div>
@@ -194,12 +206,24 @@ $("pick").onchange=()=>{const f=$("pick").files[0];if(!f)return;const r=new File
 logos();
 marks();
 load();
+/* حبل لمبات: نقط تعليق بينها تدلّي، ومجموعتين بيومضوا بالتبادل */
+const bulb=(x,y,g,s)=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><path d="M-2.4 0h4.8v4h-4.8z" fill="#a5854f"/><path d="M0 3.5c4.4 2 5 6 3.7 8.8C2.8 14.400 1.300 15.800 0 17c-1.300-1.200-2.800-2.600-3.700-4.700C-5 9.500-4.400 5.500 0 3.500z" fill="${g===2?"#8d2433":"#e9cf9a"}"/><g class="w${g%2}"><circle cy="10" r="17" fill="url(#gl${g===2?"r":"w"})"/><path d="M0 3.500c4.400 2 5 6 3.700 8.800C2.800 14.400 1.300 15.800 0 17c-1.300-1.200-2.800-2.600-3.700-4.700C-5 9.500-4.400 5.500 0 3.500z" fill="${g===2?"#ff8f86":"#fff3cf"}"/></g></g>`;
+const GL=`<defs><radialGradient id="glw"><stop stop-color="#ffc861" stop-opacity=".75"/><stop offset="1" stop-color="#ffc861" stop-opacity="0"/></radialGradient><radialGradient id="glr"><stop stop-color="#ff6a5c" stop-opacity=".6"/><stop offset="1" stop-color="#ff6a5c" stop-opacity="0"/></radialGradient></defs>`;
+function rope(N,gap,s,col){let d="",b="",k=0;for(let i=0;i<N.length-1;i++){const[x0,y0,sag]=N[i],[x1,y1]=N[i+1],cx=(x0+x1)/2,cy=(y0+y1)/2+2*sag;d+=`M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`;
+    const n=Math.max(1,Math.round((x1-x0)/gap));for(let j=0;j<n;j++){const u=(j+.5)/n,v=1-u;b+=bulb(v*v*x0+2*u*v*cx+u*u*x1,v*v*y0+2*u*v*cy+u*u*y1,[0,1,2,1,0,2+1][k++%6]===3?1:[0,1,2,1,0,1][(k-1)%6],s);}}
+  return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${1.8*s}"/>`+b;}
+function wires(mg){const w=innerWidth,z=fit.z||1,c=w/2,t=212*z,e=w-mg*.72;
+  $("wire").innerHTML=GL+rope([[mg*.24,-4,30*z],[mg+130*z,-4,30*z],[c-t,-4,3*z],[c+t,-4,14*z],[c+t+190*z,-4,14*z],[e,-4,0]],46*z,.82*z,"#2b5a4d");
+  $("swag").innerHTML=rope([[14,13,9],[137,13,9],[259,13,9],[382,13,0]],24,.62,"#c9ae78");}
+(function(){const R=(a,b)=>a+Math.random()*(b-a);let h="";for(let i=0;i<54;i++){const big=i%6===0,s=big?R(15,24):R(4,10),d=R(13,26)*(big?1.15:1);
+  h+=`<i style="left:${R(0,100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;opacity:${R(.7,1).toFixed(2)};animation-duration:${d.toFixed(1)}s;animation-delay:-${R(0,26).toFixed(1)}s">${big?'<svg viewBox="0 0 24 24"><path d="M12 2v20M3.300 7l17.400 10M20.700 7L3.300 17M9.500 3.500L12 6l2.500-2.500M9.500 20.500L12 18l2.500 2.500M3.200 10.400l3.500-1-1-3.400M20.800 13.600l-3.500 1 1 3.400M20.800 10.400l-3.500-1 1-3.400M3.200 13.600l3.500 1-1 3.400"/></svg>':""}</i>`;}$("snow").innerHTML=h;})();
+$("decoT").onclick=()=>{S.set("tqf_deco",S.get("tqf_deco")==="0"?"1":"0");const on=document.body.classList.toggle("season");$("decoT").textContent=on?"إخفاء الزينة":"إظهار الزينة";};
 /* القالب كله يكبر كوحدة واحدة لحد آخر الشاشة */
 function fit(){const m=document.querySelector("main");m.style.zoom=1;if(innerWidth<=900){fit.z=1;document.body.classList.remove("season");return;}if(document.body.classList.contains("editing")){m.style.zoom=fit.z||1;return;}
   fit.z=Math.min(1.9,Math.max(.9,Math.min((innerHeight-2)/m.offsetHeight,(innerWidth-140)/1250)));m.style.zoom=fit.z;
   /* زينة الموسم: من أول ديسمبر لحد 10 يناير، وفي المساحة الفاضية بس */
   const mg=(innerWidth-1214*fit.z)/2,d=new Date(),on=d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=10);
-  document.body.style.setProperty("--mg",mg+"px");document.body.classList.toggle("season",on&&mg>150);}
+  document.body.style.setProperty("--mg",mg+"px");document.body.classList.toggle("season",on&&mg>150&&S.get("tqf_deco")!=="0");$("decoT").hidden=!on;$("decoT").textContent=S.get("tqf_deco")==="0"?"إظهار الزينة":"إخفاء الزينة";wires(mg);}
 fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);$("extra").addEventListener("change",fit);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
 </script>

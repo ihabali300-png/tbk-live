@@ -9,12 +9,13 @@
 :root{--bg:#f4f7f5;--card:#fff;--line:#dde7e1;--ink:#14302a;--mut:#647a73;--teal:#0f766e;--soft:#e7f4f1}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif}
-main{max-width:1100px;margin:auto;padding:18px}
+main{max-width:1250px;margin:auto;padding:18px}
 h1{margin:0 0 14px;font-size:24px}h1 small{font-size:14px;color:var(--mut);margin-inline-start:8px}
 .engrave{text-align:center;font-size:32px;font-weight:900;margin:6px 0 16px;color:#b9c9c2;text-shadow:-1px -1px 1px #5f756d,1px 1px 1px #fff}
-.sheets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
 .stack{display:flex;flex-direction:column;gap:10px}
-.orders{display:flex;flex-direction:column}.orders .open{flex:1;min-height:120px;font-size:22px}
+.orders{display:flex;flex-direction:column;flex:1}.orders .open{flex:1;min-height:110px;font-size:22px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
 .open{width:100%;border:0;border-radius:11px;background:var(--soft);color:var(--teal);font:900 18px 'Cairo';padding:14px;cursor:pointer}
 .fname{direction:ltr;text-align:center;font-size:13px;font-weight:700;color:var(--mut);margin-top:6px}
@@ -46,7 +47,15 @@ pre{direction:ltr;text-align:left;background:#fbfdfc;border:1px dashed var(--lin
     <div class="sheet"><button class="open" data-k="kpi">📊 شيت المبيعات والأهداف</button><div class="fname">TBK dailysales</div><button class="edit" data-k="kpi">تغيير الرابط</button></div>
     <div class="sheet"><button class="open" data-k="cash">💰 Cash Control</button><div class="fname">Cash Control</div><button class="edit" data-k="cash">تغيير الرابط</button></div>
   </div>
-  <div class="sheet orders"><button class="open" data-k="orders">👓 الأوردرات</button><div class="fname">TOC Orders 2027</div><button class="edit" data-k="orders">تغيير الرابط</button></div>
+  <div class="stack">
+    <div class="sheet orders"><button class="open" data-k="orders">👓 الأوردرات</button><div class="fname">TOC Orders 2027</div><button class="edit" data-k="orders">تغيير الرابط</button></div>
+    <div class="duo"><div class="sheet"><button class="open" data-k="slack">💬 Web Slack</button></div><div class="sheet"><button class="open" data-k="wa">🟢 Web WhatsApp</button></div></div>
+  </div>
+  <div class="stack">
+    <div class="sheet"><button class="open" data-k="task">✅ Store Task</button><div class="fname">Store Task</div><button class="edit" data-k="task">تغيير الرابط</button></div>
+    <div class="sheet"><button class="open" data-k="lab">🔬 Retail Lab</button><div class="fname">Retail Lab</div><button class="edit" data-k="lab">تغيير الرابط</button></div>
+    <div class="sheet"><button class="open" data-k="bi">🚶 Store BI Platform</button><div class="fname">Traffic Counter</div><button class="edit" data-k="bi">تغيير الرابط</button></div>
+  </div>
 </section>
 <section class="grid">
   <div class="card">
@@ -76,6 +85,8 @@ pre{direction:ltr;text-align:left;background:#fbfdfc;border:1px dashed var(--lin
 </section>
 </main>
 <script>
+const FIXED={slack:"https://app.slack.com/client",wa:"https://web.whatsapp.com/"};
+const SHEETS=["money","kpi","cash","orders"];
 const $=id=>document.getElementById(id);
 const S={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const NUM=["sales","orders","traffic","et","tele"];
@@ -97,11 +108,12 @@ function load(){let o={};try{o=JSON.parse(S.get("tqf_day")||"{}")}catch(e){}
   const same=o.day===today();$("date").value=same?o.date:today();NUM.forEach(i=>$(i).value=same?o[i]||"":"");
   $("target").value=S.get("tqf_target")||"";$("extra").checked=S.get("tqf_extra")==="1";build();}
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>{save();build();}));
-function askLink(k){const v=prompt("الصق رابط الشيت من شريط العنوان:",S.get("tqf_link_"+k)||"");
+function askLink(k){const v=prompt("الصق الرابط من شريط العنوان:",S.get("tqf_link_"+k)||"");
   if(v===null)return "";const u=v.trim();
-  if(!u.startsWith("https://docs.google.com/spreadsheets/")){alert("ده مش رابط جوجل شيتس");return "";}
+  if(SHEETS.includes(k)&&!u.startsWith("https://docs.google.com/spreadsheets/")){alert("ده مش رابط جوجل شيتس");return "";}
+  if(!u.startsWith("https://")){alert("الرابط لازم يبدأ بـ https://");return "";}
   S.set("tqf_link_"+k,u);return u;}
-document.querySelectorAll(".open").forEach(b=>b.onclick=()=>{const u=S.get("tqf_link_"+b.dataset.k)||askLink(b.dataset.k);if(u)window.open(u,"_blank","noopener");});
+document.querySelectorAll(".open").forEach(b=>b.onclick=()=>{const u=FIXED[b.dataset.k]||S.get("tqf_link_"+b.dataset.k)||askLink(b.dataset.k);if(u)window.open(u,"_blank","noopener");});
 document.querySelectorAll(".edit").forEach(b=>b.onclick=()=>askLink(b.dataset.k));
 $("send").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(build()),"_blank","noopener");
 $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(build());$("copy").textContent="تم النسخ ✅";}catch(e){$("copy").textContent="تعذر النسخ";}setTimeout(()=>$("copy").textContent="نسخ",1500);};

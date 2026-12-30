@@ -191,6 +191,10 @@ $("pick").onchange=()=>{const f=$("pick").files[0];if(!f)return;const r=new File
 logos();
 marks();
 load();
+/* القالب كله يكبر كوحدة واحدة لحد آخر الشاشة */
+function fit(){const m=document.querySelector("main");m.style.zoom=1;if(innerWidth<=900){fit.z=1;return;}if(document.body.classList.contains("editing")){m.style.zoom=fit.z||1;return;}
+  fit.z=Math.min(1.9,Math.max(.9,Math.min((innerHeight-2)/m.offsetHeight,(innerWidth-140)/1250)));m.style.zoom=fit.z;}
+fit();addEventListener("resize",fit);addEventListener("load",fit);if(document.fonts)document.fonts.ready.then(fit);$("extra").addEventListener("change",fit);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load();});
 </script>
 </body>

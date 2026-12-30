@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>التقفيلة - تبوك بارك</title>
+<title>التقفيلة 2027</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f7f5;--card:#fff;--line:#dde7e1;--ink:#14302a;--mut:#647a73;--teal:#0f766e;--soft:#e7f4f1}
@@ -11,7 +11,10 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-ui,sans-serif}
 main{max-width:1100px;margin:auto;padding:18px}
 h1{margin:0 0 14px;font-size:24px}h1 small{font-size:14px;color:var(--mut);margin-inline-start:8px}
-.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.engrave{text-align:center;font-size:32px;font-weight:900;margin:6px 0 16px;color:#b9c9c2;text-shadow:-1px -1px 1px #5f756d,1px 1px 1px #fff}
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.orders{display:flex;flex-direction:column}.orders .open{flex:1;min-height:120px;font-size:22px}
 .sheet{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
 .open{width:100%;border:0;border-radius:11px;background:var(--soft);color:var(--teal);font:900 18px 'Cairo';padding:14px;cursor:pointer}
 .fname{direction:ltr;text-align:center;font-size:13px;font-weight:700;color:var(--mut);margin-top:6px}
@@ -30,16 +33,20 @@ pre{direction:ltr;text-align:left;background:#fbfdfc;border:1px dashed var(--lin
 .act button,.clr{border:1px solid var(--line);border-radius:11px;padding:12px;font:900 16px 'Cairo';cursor:pointer;background:#fff;color:var(--ink)}
 .act #send{background:#15803d;border-color:#15803d;color:#fff}
 .clr{width:100%;margin-top:8px;font-size:13px;color:#b91c1c}
-@media(max-width:760px){.grid,.sheets{grid-template-columns:1fr}}
+@media(max-width:760px){.grid,.sheets{grid-template-columns:1fr}.engrave{font-size:26px}}
 </style>
 </head>
 <body>
 <main>
-<h1>التقفيلة<small>تبوك بارك</small></h1>
+<h1>التقفيلة 2027<small>تبوك بارك</small></h1>
+<h2 class="engrave">التقفيلة اليومية</h2>
 <section class="sheets">
-  <div class="sheet"><button class="open" data-k="money">💵 شيت التحصيل اليومي</button><div class="fname">TBK DAILY SALES 27</div><button class="edit" data-k="money">تغيير الرابط</button></div>
-  <div class="sheet"><button class="open" data-k="kpi">📊 شيت المبيعات والأهداف</button><div class="fname">TBK dailysales</div><button class="edit" data-k="kpi">تغيير الرابط</button></div>
-  <div class="sheet"><button class="open" data-k="cash">💰 Cash Control</button><div class="fname">Cash Control</div><button class="edit" data-k="cash">تغيير الرابط</button></div>
+  <div class="stack">
+    <div class="sheet"><button class="open" data-k="money">💵 شيت التحصيل اليومي</button><div class="fname">TBK DAILY SALES 27</div><button class="edit" data-k="money">تغيير الرابط</button></div>
+    <div class="sheet"><button class="open" data-k="kpi">📊 شيت المبيعات والأهداف</button><div class="fname">TBK dailysales</div><button class="edit" data-k="kpi">تغيير الرابط</button></div>
+    <div class="sheet"><button class="open" data-k="cash">💰 Cash Control</button><div class="fname">Cash Control</div><button class="edit" data-k="cash">تغيير الرابط</button></div>
+  </div>
+  <div class="sheet orders"><button class="open" data-k="orders">👓 الأوردرات</button><div class="fname">TOC Orders 2027</div><button class="edit" data-k="orders">تغيير الرابط</button></div>
 </section>
 <section class="grid">
   <div class="card">

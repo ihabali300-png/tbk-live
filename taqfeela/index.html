@@ -9,6 +9,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <style>
+[hidden]{display:none!important}
 @font-face{font-family:Cairo;font-weight:200 1000;src:url(cairo-ar.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF}
 @font-face{font-family:Cairo;font-weight:200 1000;src:url(cairo-la.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F}
 :root{--bg:#f4f7f5;--card:#fff;--line:#dde7e1;--ink:#14302a;--mut:#647a73;--teal:#0f766e;--soft:#e7f4f1}
@@ -17,11 +18,18 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',system-u
 main{max-width:1250px;margin:auto;padding:18px}
 h1{margin:0 0 14px;font-size:24px}h1 small{font-size:14px;color:var(--mut);margin-inline-start:8px}
 .engrave{text-align:center;font-size:28px;line-height:1.3;font-weight:900;margin:0;color:#b9c9c2;text-shadow:-1px -1px 1px #5f756d,1px 1px 1px #fff}
+#pen{position:fixed;left:14px;top:14px;z-index:5;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:700 16px 'Cairo';padding:7px 12px;cursor:pointer}
+#pen[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+body:not(.editing) .edit,body:not(.editing) .lnks{display:none}
+.editing .sheet{outline:2px dashed #9fc9c3;outline-offset:-2px}
+.lg{display:flex;gap:14px;justify-content:center}.lg img{width:64px;height:64px;object-fit:contain}.lg img[hidden]{display:none}
+.sheets .orders .open{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.del{color:#b91c1c}
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-bottom:6px}header h1{margin:0}
 .dash{direction:ltr;font-weight:900;font-size:44px;line-height:1.3;color:#b9c9c2;text-shadow:-1px -2px 2px #5f756d,1px 2px 1px #fff}
 .sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 12px;margin-bottom:12px}
 .sheets .engrave{grid-column:1;grid-row:1}.r{grid-column:1}.mid{grid-column:2;grid-row:2/5;display:flex}.mid .orders{width:100%}
-.duo{grid-column:2;grid-row:5}.duo .sheet{display:flex;flex-direction:column}.duo .open{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.duo img{width:30px;height:30px;object-fit:contain}.lnks{display:flex;justify-content:space-between;margin-top:5px}.left{grid-column:3;grid-row:2/6;display:flex;flex-direction:column;justify-content:space-between}
+.duo{grid-column:2;grid-row:5}.duo .sheet{display:flex;flex-direction:column}.duo .open{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.duo img{width:30px;height:30px;object-fit:contain}.lnks{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:5px}.left{grid-column:3;grid-row:2/6;display:flex;flex-direction:column;justify-content:space-between}
 .sheets .sheet{padding:8px}.sheets .open{padding:8px;font-size:17px}.duo .open{white-space:nowrap}
 .sheets .orders .open{font-size:23px;line-height:1.4}.orders small{display:block;font-size:17px;font-weight:700;direction:ltr}
 .sheets .open{line-height:1.45}.sheets .fname{margin-top:3px;line-height:1.3}.sheets .edit{margin-top:0;padding-block:0;line-height:1.3}.r .sheet,.left .sheet{display:flow-root}
@@ -50,6 +58,7 @@ pre{direction:ltr;text-align:left;background:#fbfdfc;border:1px dashed var(--lin
 </style>
 </head>
 <body>
+<button id="pen" type="button" aria-pressed="false" title="وضع التعديل">✏️</button>
 <main>
 <header><h1>التقفيلة 2027<small>تبوك بارك</small></h1><div class="dash">Daily Dashboard</div><span></span></header>
 <section class="sheets">
@@ -58,8 +67,8 @@ pre{direction:ltr;text-align:left;background:#fbfdfc;border:1px dashed var(--lin
   <div class="r" style="grid-row:3"><div class="sheet"><button class="open" data-k="kpi">📊 شيت المبيعات والأهداف</button><div class="fname">TBK dailysales</div><button class="edit" data-k="kpi">تغيير الرابط</button></div></div>
   <div class="r" style="grid-row:4"><div class="sheet"><button class="open" data-k="cash">💰 Cash Control</button><div class="fname">Cash Control</div><button class="edit" data-k="cash">تغيير الرابط</button></div></div>
   <div class="r" style="grid-row:5"><div class="sheet"><button class="open" data-k="tele">🖥️ فحوصات Tele</button><div class="fname">Tele Eye Tests</div><button class="edit" data-k="tele">تغيير الرابط</button></div></div>
-  <div class="mid"><div class="sheet orders"><button class="open" data-k="orders">👓 الأوردرات<small>Orders 2027</small></button><div class="fname">TOC Orders 2027</div><button class="edit" data-k="orders">تغيير الرابط</button></div></div>
-  <div class="duo"><div class="sheet app"><button class="open" data-k="slack"><img data-logo="slack" alt="" hidden>Web Slack</button><div class="lnks"><button class="edit" data-k="slack">تغيير الرابط</button><button class="edit pic" data-pic="slack">إضافة لوجو</button></div></div><div class="sheet app"><button class="open" data-k="wa"><img data-logo="wa" alt="" hidden>Web WhatsApp</button><div class="lnks"><button class="edit" data-k="wa">تغيير الرابط</button><button class="edit pic" data-pic="wa">إضافة لوجو</button></div></div></div>
+  <div class="mid"><div class="sheet orders"><button class="open" data-k="orders"><span class="lg"><img data-logo="orders" alt="" hidden><img data-logo="orders2" alt="" hidden></span><span><span data-emoji="orders">👓 </span>الأوردرات</span><small>Orders 2027</small></button><div class="fname">TOC Orders 2027</div><div class="lnks"><button class="edit" data-k="orders">تغيير الرابط</button><button class="edit pic" data-pic="orders">إضافة لوجو</button><button class="edit pic" data-pic="orders2">إضافة لوجو</button><button class="edit del" data-del="orders,orders2">حذف اللوجو</button></div></div></div>
+  <div class="duo"><div class="sheet app"><button class="open" data-k="slack"><img data-logo="slack" alt="" hidden>Web Slack</button><div class="lnks"><button class="edit" data-k="slack">تغيير الرابط</button><button class="edit pic" data-pic="slack">إضافة لوجو</button><button class="edit del" data-del="slack">حذف</button></div></div><div class="sheet app"><button class="open" data-k="wa"><img data-logo="wa" alt="" hidden>Web WhatsApp</button><div class="lnks"><button class="edit" data-k="wa">تغيير الرابط</button><button class="edit pic" data-pic="wa">إضافة لوجو</button><button class="edit del" data-del="wa">حذف</button></div></div></div>
   <div class="left">
     <div class="sheet"><button class="open" data-k="task">✅ Store Task</button><div class="fname">Store Task</div><button class="edit" data-k="task">تغيير الرابط</button></div>
     <div class="sheet"><button class="open" data-k="lab">🔬 Retail Lab</button><div class="fname">Retail Lab</div><button class="edit" data-k="lab">تغيير الرابط</button></div>
@@ -138,8 +147,12 @@ $("clr").onclick=()=>{if(confirm("تصفير أرقام اليوم؟")){NUM.forE
       Object.entries(d).forEach(([a,b])=>localStorage.setItem(a,b));localStorage.removeItem("tqf_vault");load();return;
     }catch(e){msg="كلمة السر غلط، جرب تاني أو اضغط Cancel:";}}})();
 /* لوجو يختاره المستخدم من جهازه */
-function logos(){document.querySelectorAll("img[data-logo]").forEach(i=>{const v=S.get("tqf_logo_"+i.dataset.logo);i.hidden=!v;if(v)i.src=v;
-  document.querySelector(`[data-pic="${i.dataset.logo}"]`).textContent=v?"تغيير اللوجو":"إضافة لوجو";});}
+function logos(){document.querySelectorAll("img[data-logo]").forEach(i=>{const k=i.dataset.logo,v=S.get("tqf_logo_"+k);i.hidden=!v;if(v)i.src=v;else i.removeAttribute("src");
+    const n=k==="orders"?" 1":k==="orders2"?" 2":"";document.querySelector(`[data-pic="${k}"]`).textContent=(v?"تغيير لوجو":"إضافة لوجو")+n;});
+  document.querySelector("[data-emoji=orders]").hidden=!!(S.get("tqf_logo_orders")||S.get("tqf_logo_orders2"));
+  document.querySelectorAll("[data-del]").forEach(b=>b.hidden=!b.dataset.del.split(",").some(k=>S.get("tqf_logo_"+k)));}
+document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{if(confirm("تحذف اللوجو؟")){b.dataset.del.split(",").forEach(k=>S.set("tqf_logo_"+k,""));logos();}});
+$("pen").onclick=()=>{const on=document.body.classList.toggle("editing");$("pen").setAttribute("aria-pressed",on);$("pen").textContent=on?"✔️ تم":"✏️";};
 let picK="";document.querySelectorAll("[data-pic]").forEach(b=>b.onclick=()=>{picK=b.dataset.pic;$("pick").value="";$("pick").click();});
 $("pick").onchange=()=>{const f=$("pick").files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();
   im.onload=()=>{const w=im.width||96,h=im.height||96,z=Math.min(96/w,96/h),c=document.createElement("canvas");c.width=Math.round(w*z);c.height=Math.round(h*z);

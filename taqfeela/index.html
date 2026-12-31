@@ -97,6 +97,8 @@ input[type=number]:hover,input[type=date]:hover{border-color:#b4c4bc}input[type=
 .k b{display:block;font-size:26px;font-weight:700;line-height:1.3;direction:ltr}.k span{font-size:14px;color:var(--mut)}
 .k i{display:block;height:4px;border-radius:4px;background:#dfe8e3;margin:5px auto 0;max-width:150px;overflow:hidden}.k i::before{content:"";display:block;height:100%;width:var(--p,0%);border-radius:4px;background:var(--gold);transition:width .4s var(--ease)}.k .full i::before{background:#2f7a5f}.k .full b{color:#256a51}
 pre{flex:1;direction:ltr;text-align:left;margin:0;padding:12px 18px;border-radius:12px;background:#edf3ee;border:1px solid #d8e4dc;font:600 15.5px/1.52 Plex,'Segoe UI',sans-serif;white-space:pre-wrap}
+pre.long{font-size:14.5px;line-height:1.42}pre.xl{font-size:13.5px;line-height:1.28}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}.est{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}.est output{display:flex;align-items:center;height:48px;margin-top:3px;padding:0 14px;border:1px dashed #b4c4bc;border-radius:11px;font-size:20px;font-weight:700;color:var(--ink)}.chks{display:flex;flex-wrap:wrap;gap:0 22px}
 .chk{display:flex;align-items:center;gap:9px;margin:10px 0;cursor:pointer}.chk input{width:18px;height:18px;accent-color:var(--green);margin:0}
 .act{display:grid;grid-template-columns:2fr 1fr;gap:10px}
 .btn{height:46px;border:1px solid #c5d2cb;border-radius:12px;background:var(--tile);font-weight:700;font-size:16px;transition:.18s}.btn:hover{background:#eef3f0;border-color:#a9bbb1}.btn:active{transform:translateY(1px)}
@@ -138,7 +140,7 @@ dialog h3{font-size:20px;margin-bottom:6px}dialog p{margin:0 0 14px;color:var(--
       <label>التارجت<input id="target" type="number" min="0" inputmode="decimal"></label>
       <label>المبيعات<input id="sales" type="number" min="0" inputmode="decimal"></label>
       <label>الأوردرات<input id="orders" type="number" min="0" inputmode="decimal"></label>
-      <label>الزوار<input id="traffic" type="number" min="0" inputmode="decimal"></label>
+      <div class="two"><label>عداد الترافيك<input id="traffic" type="number" min="0" inputmode="decimal"></label><div class="est">ترافيك تقريبي<output id="est" for="traffic orders et tele">–</output></div></div>
       <label>الفحوصات<input id="et" type="number" min="0" inputmode="decimal"></label>
       <label>فحوصات Tele<input id="tele" type="number" min="0" inputmode="decimal"></label>
     </div>
@@ -151,7 +153,7 @@ dialog h3{font-size:20px;margin-bottom:6px}dialog p{margin:0 0 14px;color:var(--
   <div class="card">
     <div class="hd"><h3>رسالة الواتساب</h3></div>
     <pre id="msg"></pre>
-    <label class="chk"><input type="checkbox" id="extra">إضافة نسبة التحويل والتحقيق للرسالة</label>
+    <div class="chks"><label class="chk"><input type="checkbox" id="extra">إضافة نسبة التحويل والتحقيق</label><label class="chk"><input type="checkbox" id="addest">إضافة الترافيك التقريبي</label></div>
     <div class="act"><button class="btn pri" id="send">أرسل واتساب</button><button class="btn" id="copy">نسخ</button></div>
     <button id="clr">تصفير أرقام اليوم</button>
   </div>
@@ -170,20 +172,24 @@ const NUM=["sales","orders","traffic","et","tele"];
 function today(){const d=new Date();if(d.getHours()<6)d.setDate(d.getDate()-1);
   return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,"0")).join("-");}
 function n(id){const v=parseFloat($(id).value);return isNaN(v)?null:v;}
+/* ترافيك تقريبي: متوسط بين العداد وبين الزوار المتوقعين من الشغل (حوالي 2 يشتروا من كل 15)، وما يزيدش عن العداد ولا يقل عن اللي اتخدموا. تقدير مش عدّ فعلي، فبيتكتب في الرسالة estimate */
+function approx(V,O,E){if(!V||(O==null&&E==null))return null;const seen=Math.max(O||0,E||0);return Math.max(seen,Math.min(V,Math.round((V+Math.max((O||0)*7.5,seen))/2)));}
 function build(){
   const T=n("target"),Sa=n("sales"),O=n("orders"),V=n("traffic"),E=n("et"),Te=n("tele");
   const atv=(Sa!=null&&O)?Math.round(Sa/O):null,cr=(O!=null&&V)?O/V*100:null,ach=(Sa!=null&&T)?Sa/T*100:null;
   $("atv").textContent=atv??"–";$("cr").textContent=cr!=null?cr.toFixed(1)+"%":"–";$("ach").textContent=ach!=null?Math.round(ach)+"%":"–";$("achB").style.setProperty("--p",Math.min(ach||0,100)+"%");$("achB").classList.toggle("full",ach>=100);
+  const et=(E==null&&Te==null)?null:(E||0)+(Te||0),ap=approx(V,O,et);$("est").textContent=ap??"–";
   const d=$("date").value.split("-").reverse().join("-");
-  const L=["TBK",d,`Target:${T??""}`,`Sales: ${Sa??""}`,`Orders:${O??""}`,`Traffic:${V??""}`,`ATV: ${atv??""}`,`E.t :${(E==null&&Te==null)?"":(E||0)+(Te||0)}`];
+  const L=["TBK",d,`Target:${T??""}`,`Sales: ${Sa??""}`,`Orders:${O??""}`,`Traffic:${V??""}`,`ATV: ${atv??""}`,`E.t :${et??""}`];
+  if($("addest").checked&&ap!=null)L.splice(6,0,`Approx. traffic: ${ap} (estimate)`);
   if($("extra").checked){L.push(`CR: ${cr!=null?cr.toFixed(1)+"%":""}`,`Ach: ${ach!=null?Math.round(ach)+"%":""}`);}
-  return $("msg").textContent=L.join("\n");
+  $("msg").className=L.length>9?"xl":L.length>8?"long":"";return $("msg").textContent=L.join("\n");
 }
 function save(){const o={day:today(),date:$("date").value};NUM.forEach(i=>o[i]=$(i).value);S.set("tqf_day",JSON.stringify(o));
-  S.set("tqf_target",$("target").value);S.set("tqf_extra",$("extra").checked?"1":"");}
+  S.set("tqf_target",$("target").value);S.set("tqf_extra",$("extra").checked?"1":"");S.set("tqf_addest",$("addest").checked?"1":"");}
 function load(){let o={};try{o=JSON.parse(S.get("tqf_day")||"{}")}catch(e){}
   const same=o.day===today();$("date").value=same?o.date:today();NUM.forEach(i=>$(i).value=same?o[i]||"":"");
-  $("target").value=S.get("tqf_target")||"";$("extra").checked=S.get("tqf_extra")==="1";build();}
+  $("target").value=S.get("tqf_target")||"";$("extra").checked=S.get("tqf_extra")==="1";$("addest").checked=S.get("tqf_addest")==="1";build();}
 document.querySelectorAll("main input").forEach(i=>i.addEventListener("input",()=>{save();build();}));
 /* نافذة واحدة للروابط والتأكيد */
 function ask({title,text,ok,value,check}){return new Promise(res=>{const d=$("dlg"),V=$("dV"),link=value!==undefined;let out=null;
@@ -199,7 +205,7 @@ document.querySelectorAll(".open").forEach(b=>b.onclick=async()=>{const u=S.get(
 document.querySelectorAll(".edit[data-k]").forEach(b=>b.onclick=()=>askLink(b.dataset.k));
 $("send").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(build()),"_blank","noopener");
 $("copy").onclick=async()=>{let t="تم النسخ";try{await navigator.clipboard.writeText(build());}catch(e){t="تعذر النسخ";}$("copy").textContent=t;setTimeout(()=>$("copy").textContent="نسخ",1500);};
-$("clr").onclick=async()=>{if(await ask({title:"تصفير أرقام اليوم؟",text:"هتتمسح المبيعات والأوردرات والزوار والفحوصات. التارجت هيفضل.",ok:"تصفير"})){NUM.forEach(i=>$(i).value="");save();build();}};
+$("clr").onclick=async()=>{if(await ask({title:"تصفير أرقام اليوم؟",text:"هتتمسح المبيعات والأوردرات والترافيك والفحوصات. التارجت هيفضل.",ok:"تصفير"})){NUM.forEach(i=>$(i).value="");save();build();}};
 /* مرة واحدة: ترجيع الروابط لو كانت اتقفلت بكلمة السر القديمة */
 (async()=>{let o;try{o=JSON.parse(localStorage.getItem("tqf_vault"))}catch(e){}if(!o)return;
   const un=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));let msg="كلمة السر اتلغت. اكتبها آخر مرة علشان الروابط ترجع، أو اضغط Cancel وتلصقها من جديد:";
@@ -244,30 +250,40 @@ function wires(mg,th){const RA=th!=="winter";const w=innerWidth,z=fit.z||1,c=w/2
   
   const sw=rope([[14,13,9],[137,13,9],[259,13,9],[382,13,0]],30,.95,"#c9ae78");$("swag").innerHTML=sw+`<g class="w0">${LIT[0]}</g><g class="w1">${LIT[1]}</g>`;}
 /*SL*//* زلاجة بابا نويل: من يمين الشاشة لشمالها، وأول ما الرنّة الأولى تخرج تدخل تاني من اليمين */
-const Sled=(()=>{const C=$("sled"),c=C.getContext("2d"),PR=[0,1,2],GP=2.55;let W=0,h=0,z=1,D=1,T=0,X0=null,ps=[],im={};
+const Sled=(()=>{const C=$("sled"),c=C.getContext("2d"),PR=[0,1,2],GP=2.55;let W=0,h=0,z=1,D=1,T=0,ds=null,cq=0,sp=1,held=false,till=0,box=null,ps=[],im={};
   const get=n=>{if(!im[n]){const i=im[n]=new Image();i.src=`t3/sled-${n}.webp?v=1`;}const i=im[n];return i.complete&&i.naturalWidth?i:null;};
   function layout(){W=innerWidth;z=fit.z||1;h=Math.round(205*z);D=Math.min(devicePixelRatio||1,1.5);C.width=Math.round(W*D);C.height=Math.round(h*D);C.style.height=h+"px";}
   function draw(dt,calm){const K=AM.sled;if(!K||!W)return;const U=48*z,sc=U/K.p.ppu,v=122*z,y=h-13*z,LEN=PR.length*GP*U+3.6*U,Per=Math.max(W+1.4*U,LEN+U);T+=dt;
-    if(X0===null)X0=W*.30/v;const s_=calm?W*.62:((T+X0)*v)%Per,xs=W+1.4*U-s_,cy=calm?.2:T*v/U/1.6;
+    /* الضغط عليه بيزود السرعة، ولما تبطل بيهدى لوحده */const fast=!calm&&(held||performance.now()<till);sp+=((fast?3.5:1)-sp)*Math.min(1,dt*(fast?5:1.9));const run=(sp-1)/2.5;
+    if(ds===null)ds=W*.30;ds+=v*sp*dt;cq+=dt*v/U/1.6*Math.pow(sp,.62);const s_=calm?W*.62:ds%Per,xs=W+1.4*U-s_,cy=calm?.2:cq;box=[];
     c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,h);
     const sh=(x,r)=>{c.save();c.translate(x,y+1*z);c.scale(1,.16);const q=c.createRadialGradient(0,0,0,0,0,r);q.addColorStop(0,"#1f4a4066");q.addColorStop(1,"#1f4a4000");c.fillStyle=q;c.fillRect(-r,-r,r*2,r*2);c.restore();};
     const spr=(n,x,yy,ph,k=1)=>{const s=K.s[n],o=K.p[n+"_o"],g=get(n);if(!g||!s||x<-4*U||x>W+4*U)return;const f=Math.floor(((ph%1)+1)%1*s[4])%s[4];c.drawImage(g,f%s[5]*s[2],Math.floor(f/s[5])*s[3],s[2],s[3],x+(s[0]-o[0])*sc*k,yy+(s[1]-o[1])*sc*k,s[2]*sc*k,s[3]*sc*k);};
     const line=(a,b,e)=>{c.strokeStyle="#7d2027";c.lineWidth=1.5*z;c.beginPath();c.moveTo(a[0],a[1]);c.quadraticCurveTo((a[0]+b[0])/2,(a[1]+b[1])/2+e,b[0],b[1]);c.stroke();};
-    for(const x0 of[xs-Per,xs]){if(x0>W+2*U||x0+LEN<-U)continue;const dx=i=>x0+(1.35+i*GP)*U,sx=x0+(PR.length*GP+2.05)*U,hop=i=>Math.abs(Math.sin((cy+i*.23)*Math.PI*2))*.05*U,hand=[sx+(K.p.hand[0]-K.p.sleigh_o[0])*sc,y+(K.p.hand[1]-K.p.sleigh_o[1])*sc+Math.sin(T*7)*1.5*z];
-      /* الصف البعيد */for(const i of PR){sh(dx(i)+.34*U,1.0*U);spr("deer",dx(i)+.34*U,y-.15*U,cy+i*.23+.31,.96);}
+    for(const x0 of[xs-Per,xs]){if(x0>W+2*U||x0+LEN<-U)continue;const dx=i=>x0+(1.35+i*GP)*U,sx=x0+(PR.length*GP+2.05)*U,hop=i=>Math.abs(Math.sin((cy+i*.23)*Math.PI*2))*(.05+.10*run)*U,hand=[sx+(K.p.hand[0]-K.p.sleigh_o[0])*sc,y+(K.p.hand[1]-K.p.sleigh_o[1])*sc+Math.sin(T*7)*1.5*z];
+      box.push([x0-.1*U,sx+1.7*U]);
+      /* الصف البعيد */for(const i of PR){sh(dx(i)+.34*U,1.0*U);spr("deer",dx(i)+.34*U,y-.15*U-hop(i+1.3)*run,cy+i*.23+.31,.96);}
       for(const i of PR)sh(dx(i),1.05*U);sh(sx,1.9*U);
       /* جر الزلاجة واللجام */line([dx(PR.length-1)+.7*U,y-1.08*U],[sx-1.05*U,y-.62*U],.10*U);
       spr("sleigh",sx,y+Math.sin(T*5)*.9*z,T*1.15);
-      for(const i of PR.slice().reverse()){if(i<PR.length-1)line([dx(i)+.7*U,y-1.08*U-hop(i)],[dx(i+1)-.6*U,y-1.14*U],.07*U);spr(i?"deer":"rud",dx(i),y,cy+i*.23);}
+      for(const i of PR.slice().reverse()){if(i<PR.length-1)line([dx(i)+.7*U,y-1.08*U-hop(i)],[dx(i+1)-.6*U,y-1.14*U],.07*U);spr(i?"deer":"rud",dx(i),y-hop(i)*run,cy+i*.23);}
       line(hand,[dx(PR.length-1)-.72*U,y-1.32*U],(.16+.10*Math.sin(T*7))*U);
-      if(!calm&&dt&&ps.length<150){/* رذاذ التلج ورا الزلاجة وتحت الرجلين، ونجوم دهبي */if(Math.random()<dt*34)ps.push({x:sx+(1+Math.random()*.6)*U,y:y-2*z,vx:(20+70*Math.random())*z,vy:-(18+60*Math.random())*z,r:(1.4+2.8*Math.random())*z,t:0,l:.8,k:0});
-        if(Math.random()<dt*14)ps.push({x:dx(Math.floor(Math.random()*3))+(Math.random()-.5)*1.2*U,y:y,vx:(10+40*Math.random())*z,vy:-(14+34*Math.random())*z,r:(1.2+1.8*Math.random())*z,t:0,l:.6,k:0});
+      if(run>.12){/* الكرباج: يرجع لورا، يتفرد لقدام على الرنّة، ويطرقع */const w=(T*2.3)%1,e=q=>q*q*(3-2*q),k=w<.45?1-e(w/.45):w<.62?e((w-.45)/.17):1,al=Math.min(1,run*2.2),L=(a,b)=>a+(b-a)*k,hx=hand[0],hy=hand[1]-.05*U,ex=hx+L(.34,-.52)*U,ey=hy-L(.72,.50)*U,tx=L(hx+1.35*U,dx(PR.length-1)+.62*U),ty=L(hy-.95*U,y-1.42*U-hop(2)*run);
+        c.globalAlpha=al;c.lineCap="round";c.strokeStyle="#6b4322";c.lineWidth=3.2*z;c.beginPath();c.moveTo(hx,hy);c.lineTo(ex,ey);c.stroke();c.strokeStyle="#3a2414";c.lineWidth=1.7*z;c.beginPath();c.moveTo(ex,ey);c.bezierCurveTo(ex+L(.2,-.35)*U,ey-L(.55,.55)*U,tx+L(-.3,.35)*U,ty-L(.5,.45)*U,tx,ty);c.stroke();
+        if(w>.60&&w<.86){const q=(w-.60)/.26;c.globalAlpha=al*(1-q);c.strokeStyle="#e0a030";c.lineWidth=2.2*z;c.beginPath();for(let i=0;i<7;i++){const a=i*Math.PI*2/7-.4,r0=(.10+.16*q)*U,r1=(.22+.30*q)*U;c.moveTo(tx+Math.cos(a)*r0,ty+Math.sin(a)*r0);c.lineTo(tx+Math.cos(a)*r1,ty+Math.sin(a)*r1);}c.stroke();}c.globalAlpha=1;}
+      if(!calm&&dt&&ps.length<220){/* رذاذ التلج ورا الزلاجة وتحت الرجلين، ونجوم دهبي */if(Math.random()<dt*34*sp)ps.push({x:sx+(1+Math.random()*.6)*U,y:y-2*z,vx:(20+70*Math.random())*z,vy:-(18+60*Math.random())*z,r:(1.4+2.8*Math.random())*z,t:0,l:.8,k:0});
+        if(Math.random()<dt*14*sp)ps.push({x:dx(Math.floor(Math.random()*3))+(Math.random()-.5)*1.2*U,y:y,vx:(10+40*Math.random())*z,vy:-(14+34*Math.random())*z,r:(1.2+1.8*Math.random())*z,t:0,l:.6,k:0});
         if(Math.random()<dt*9)ps.push({x:sx+(.4+1.3*Math.random())*U,y:y-(1.3+1.4*Math.random())*U,vx:(6+16*Math.random())*z,vy:(4+10*Math.random())*z,r:(3+3.5*Math.random())*z,t:0,l:1.7,k:1});}
       /* وهج مناخير رودولف */const gx=dx(0)-1.36*U,gy=y-1.70*U,gr=.42*U,gl=c.createRadialGradient(gx,gy,0,gx,gy,gr);gl.addColorStop(0,`rgba(255,60,50,${.34+.18*Math.sin(T*4)})`);gl.addColorStop(1,"rgba(255,60,50,0)");c.fillStyle=gl;c.fillRect(gx-gr,gy-gr,gr*2,gr*2);}
     ps=ps.filter(p=>{p.t+=dt;if(p.t>=p.l)return false;if(!p.k)p.vy+=120*z*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const u=p.t/p.l;c.globalAlpha=p.k?Math.sin(Math.PI*u):1-u*u;
       if(p.k){c.fillStyle="#e0ab45";c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4+u,q=i%2?p.r*.22:p.r;c.lineTo(p.x+Math.cos(a)*q,p.y+Math.sin(a)*q);}c.fill();}else{c.fillStyle="#fff";c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill();}return true;});c.globalAlpha=1;}
-  function stop(){c.clearRect(0,0,C.width,C.height);ps=[];}
-  return{layout,draw,stop,set t(v){T=v;},get t(){return T;}};})();/*LS*/
+  /* اللوحة نفسها مش بتاخد ضغط عشان الأزرار تفضل شغالة، فبنحسب مكان الماوس من الصفحة */
+  const hit=e=>!!box&&C.offsetWidth>0&&!(e.target.closest&&e.target.closest("button,input,label,a,output,pre,dialog"))&&e.clientY>innerHeight-135*z&&box.some(b=>e.clientX>b[0]&&e.clientX<b[1]);
+  addEventListener("pointerdown",e=>{if(e.button===0&&hit(e)){held=true;till=performance.now()+1100;}});addEventListener("mousedown",e=>{if(held)e.preventDefault();});
+  for(const n of["pointerup","pointercancel","blur"])addEventListener(n,()=>{held=false;});
+  addEventListener("pointermove",e=>{const h_=hit(e);if(h_!==hv){hv=h_;document.documentElement.style.cursor=h_?"pointer":"";}});let hv=false;
+  function stop(){box=null;held=false;sp=1;c.clearRect(0,0,C.width,C.height);ps=[];}
+  return{layout,draw,stop,set t(v){T=v;ds=W*.30+v*122*z;cq=v*122/48/1.6;},get t(){return T;},get sp(){return sp;},get box(){return box;}};})();/*LS*/
 /* تلج حي: بينزل، يتراكم على الأزرار، والماوس يزقه أو ينثره */
 const Snow=(()=>{const P=$("pile"),F=$("snow"),pc=P.getContext("2d"),fc=F.getContext("2d"),R=(a,b)=>a+Math.random()*(b-a),DX=4;
   let W=0,H=0,z=1,surf=[],keep={},fl=[],bits=[],lite=false,slow=0,seen=0,run=false,last=0,m=null,tick=0;

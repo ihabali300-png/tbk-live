@@ -151,8 +151,8 @@ dialog h3{font-size:20px;margin-bottom:6px}dialog p{margin:0 0 14px;color:var(--
     </div>
   </div>
   <div class="card">
-    <div class="hd"><h3>رسالة الواتساب</h3></div>
-    <pre id="msg"></pre>
+    <div class="hd"><h3>رسالة الواتساب</h3><small style="opacity:.65;font-size:12px">دوس جوه الرسالة وعدّل أي رقم</small></div>
+    <pre id="msg" contenteditable="plaintext-only" spellcheck="false" inputmode="text" aria-label="رسالة الواتساب، تقدر تعدلها" style="cursor:text"></pre>
     <div class="chks"><label class="chk"><input type="checkbox" id="extra">إضافة نسبة التحويل والتحقيق</label><label class="chk"><input type="checkbox" id="addest">إضافة الترافيك التقريبي</label></div>
     <div class="act"><button class="btn pri" id="send">أرسل واتساب</button><button class="btn" id="copy">نسخ</button></div>
     <button id="clr">تصفير أرقام اليوم</button>
@@ -185,6 +185,8 @@ function build(){
   if($("extra").checked){L.push(`CR: ${cr!=null?cr.toFixed(1)+"%":""}`,`Ach: ${ach!=null?Math.round(ach)+"%":""}`);}
   $("msg").className=L.length>9?"xl":L.length>8?"long":"";return $("msg").textContent=L.join("\n");
 }
+/* التعديل اليدوي في الرسالة هو اللي بيتبعت، ولو أي خانة اتغيرت الرسالة بتتكتب من جديد */
+function msgText(){return $("msg").innerText.replace(/\n+$/,"");}
 function save(){const o={day:today(),date:$("date").value};NUM.forEach(i=>o[i]=$(i).value);S.set("tqf_day",JSON.stringify(o));
   S.set("tqf_target",$("target").value);S.set("tqf_extra",$("extra").checked?"1":"");S.set("tqf_addest",$("addest").checked?"1":"");}
 function load(){let o={};try{o=JSON.parse(S.get("tqf_day")||"{}")}catch(e){}
@@ -203,8 +205,8 @@ async function askLink(k){const u=await ask({title:"رابط "+nameOf(k),text:"�
 function marks(){document.querySelectorAll(".open").forEach(b=>b.parentNode.classList.toggle("nolink",!(S.get("tqf_link_"+b.dataset.k)||FIXED[b.dataset.k])));}
 document.querySelectorAll(".open").forEach(b=>b.onclick=async()=>{const u=S.get("tqf_link_"+b.dataset.k)||FIXED[b.dataset.k]||await askLink(b.dataset.k);if(u)window.open(u,"_blank","noopener");});
 document.querySelectorAll(".edit[data-k]").forEach(b=>b.onclick=()=>askLink(b.dataset.k));
-$("send").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(build()),"_blank","noopener");
-$("copy").onclick=async()=>{let t="تم النسخ";try{await navigator.clipboard.writeText(build());}catch(e){t="تعذر النسخ";}$("copy").textContent=t;setTimeout(()=>$("copy").textContent="نسخ",1500);};
+$("send").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(msgText()),"_blank","noopener");
+$("copy").onclick=async()=>{let t="تم النسخ";try{await navigator.clipboard.writeText(msgText());}catch(e){t="تعذر النسخ";}$("copy").textContent=t;setTimeout(()=>$("copy").textContent="نسخ",1500);};
 $("clr").onclick=async()=>{if(await ask({title:"تصفير أرقام اليوم؟",text:"هتتمسح المبيعات والأوردرات والترافيك والفحوصات. التارجت هيفضل.",ok:"تصفير"})){NUM.forEach(i=>$(i).value="");save();build();}};
 /* مرة واحدة: ترجيع الروابط لو كانت اتقفلت بكلمة السر القديمة */
 (async()=>{let o;try{o=JSON.parse(localStorage.getItem("tqf_vault"))}catch(e){}if(!o)return;
